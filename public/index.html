@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<<<<<<< .merge_file_1ezuwJ
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        #root {
+            background-color: rgba(0, 0, 0, 255);
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+        import { 헤더생성 } from '../components/header.js';  // 내부에서 render.js import됨
+        import { 메인생성 } from '../components/main.js';    // 내부에서 render.js import됨
+        import { 푸터생성 } from '../components/footer.js';  // 내부에서 render.js import됨
+
+        헤더생성();
+        메인생성();
+        푸터생성();
+    </script>
+=======
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>comdocu</title>
+    <link rel="stylesheet" href="index.css"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+    </style>
+</head>
+<body id="body">
+  <div id="root"></div>
+  <script type="module">
+    import { createElement, component, render } from './module/component.js'
+    const stateData = [
+      { hash: '#home', text: 'home', name: "home" },
+      { hash: '#info', text: 'info', name: "info" },
+      { hash: '#travel', text: 'travel', name: "travel" },
+      { hash: '#future', text: 'future', name: "future" },
+    ];
+
+    const bigcont =
+      createElement("div", { id: "bigcont" },
+        createElement("div", { id: "leftside" },
+        ),
+        createElement("div", { id: "middle" },
+          component(stateData)
+        ),
+        createElement("div", { id: "rightside" }, ""
+        ),
+      )
+
+    const contentDiv = document.getElementById('root');
+    contentDiv.appendChild(render(bigcont)); // dom을 렌더해서 대상에 어펜드 하기
+    const body = document.getElementById('body')
+    body.style.backgroundImage = 'url("./babysofia.jpg")'
+
+    body.style.backgroundRepeat = "no-repeat"
+    body.style.backgroundSize = "auto"
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.substr(1);
+      const body = document.getElementById('body')
+      body.innerHTML = ""
+
+
+      switch (hash) {
+        case 'home':
+          const loginBody =
+            createElement("div", { class: "hashBody", }
+
+            )
+          body.appendChild(render(loginBody));
+
+          // background-repeat: no-repeat; background-size: auto;
+          break;
+        case 'info':
+          const infoBody =
+            createElement("div", { class: "hashBody", },
+              createElement("form", { id: "signupform" },
+                createElement("input", {}, "email"),
+                createElement("input", {}, ""),
+                createElement("input", {}, ""),
+                createElement("input", {}, ""),
+                createElement("button", {}, "submit"),
+              ),
+            )
+          body.appendChild(render(infoBody));
+          break;
+        default: 
+          break
+      }
+    });
+    // window.dispatchEvent(new Event('hashchange'));
+    window.dispatchEvent(new Event('DOMContentLoaded'));
+
+  </script>
+>>>>>>> .merge_file_Olhiok
+</body>
+
+</html>
