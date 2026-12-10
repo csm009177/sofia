@@ -6,7 +6,7 @@ export default function Logo({ name }: { name: string }) {
       href="/"
       className="backlight-hover flex items-center gap-2 px-2 py-1 rounded-lg"
     >
-      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">
+      <span className="text-lg font-bold text-foreground">
         {name}
       </span>
     </Link>

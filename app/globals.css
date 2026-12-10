@@ -1,34 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --backlight-color: rgba(59, 130, 246, 0.12);
-  --backlight-glow: 0 0 8px 2px rgba(59, 130, 246, 0.18);
+  /* Extracted Base Colors */
+  --brand-green: #2e4f21;
+  --pure-white: #ffffff;
+  --soft-gray: #e2e2e2;
+
+  /* Semantic & Theme Tokens */
+  --background: var(--soft-gray);
+  --surface: var(--pure-white);
+  --foreground: #222222;
+  --primary: var(--brand-green);
+  --primary-foreground: var(--pure-white);
+  --border: #d0d0d0;
+
+  /* Backlight Tokens (Light Mode) */
+  --backlight-color: rgba(46, 79, 33, 0.12);
+  --backlight-glow: 0 0 8px 2px rgba(46, 79, 33, 0.22);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --backlight-color: rgba(96, 165, 250, 0.15);
-    --backlight-glow: 0 0 8px 2px rgba(96, 165, 250, 0.22);
+    --background: #121412;
+    --surface: #1b1e1b;
+    --foreground: #efefef;
+    --primary: #5c8d47;
+    --primary-foreground: #ffffff;
+    --border: #303430;
+
+    /* Backlight Tokens (Dark Mode) */
+    --backlight-color: rgba(92, 141, 71, 0.16);
+    --backlight-glow: 0 0 10px 2px rgba(92, 141, 71, 0.28);
   }
 }
 
+/* 모든 요소 커서 고정 */
 * {
-  cursor: default;
+  cursor: default !important;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 클릭 가능한 요소 호버 백라이트 */
+a,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select,
+summary,
+label[for] {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+a:hover,
+button:hover,
+[role="button"]:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+select:hover,
+summary:hover,
+label[for]:hover {
+  background-color: var(--backlight-color);
+  box-shadow: var(--backlight-glow);
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  background-color: transparent;
+  box-shadow: none;
 }
