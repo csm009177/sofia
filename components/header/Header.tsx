@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Logo from "../Logo";
+import UserMenu from "@/lib/auth/userMenu";
 
 export default function Header() {
   return (
     <header className="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border flex justify-between p-4">
       <Logo name="Sofia" />
+
       <nav className="flex items-center justify-between">
         <ul className="flex space-x-4">
           <li>
@@ -19,6 +21,8 @@ export default function Header() {
           </li>
         </ul>
       </nav>
+
+      <UserMenu />
     </header>
   );
 }
