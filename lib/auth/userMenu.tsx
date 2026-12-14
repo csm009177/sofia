@@ -1,14 +1,12 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function UserMenu() {
-  
-  if (!user) {
-    return (
-      <Link className="flex items-center justify-between" href="/login">
-        login
-      </Link>
-    );
-  }
-  return <> </>;
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button onClick={() => setIsOpen(!isOpen)}>Toggle Menu</button>
+    </div>
+  );
 }
