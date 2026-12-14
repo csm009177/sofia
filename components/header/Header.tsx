@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "../Logo";
 import UserMenu from "@/lib/auth/userMenu";
+import DarkMode from "../darkMode/DarkMode";
 
 export default function Header() {
   return (
@@ -22,7 +23,10 @@ export default function Header() {
         </ul>
       </nav>
 
-      <UserMenu />
+      <nav className="flex items-center justify-between">
+        <DarkMode />
+        <UserMenu />
+      </nav>
     </header>
   );
 }
