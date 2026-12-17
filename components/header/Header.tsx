@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "../Logo";
 import UserMenu from "@/lib/auth/userMenu";
 import DarkMode from "../darkMode/DarkMode";
+import LanguageToggle from "../language/LanguageToggle";
 
 export default function Header() {
   return (
@@ -25,6 +26,7 @@ export default function Header() {
 
       <nav className="flex items-center justify-between">
         <DarkMode />
+        <LanguageToggle />
         <UserMenu />
       </nav>
     </header>
