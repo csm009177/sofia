@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Extracted Base Colors */
@@ -6,7 +7,7 @@
   --pure-white: #ffffff;
   --soft-gray: #e2e2e2;
 
-  /* Semantic & Theme Tokens */
+  /* Semantic & Theme Tokens (Light Mode Default) */
   --background: var(--soft-gray);
   --surface: var(--pure-white);
   --foreground: #222222;
@@ -30,23 +31,22 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121412;
-    --surface: #1b1e1b;
-    --foreground: #efefef;
-    --primary: #5c8d47;
-    --primary-foreground: #ffffff;
-    --border: #303430;
+/* 클래스 기반 다크모드 (헤더/퀵슬롯 버튼 토글용) */
+html.dark {
+  --background: #121412;
+  --surface: #1b1e1b;
+  --foreground: #efefef;
+  --primary: #5c8d47;
+  --primary-foreground: #ffffff;
+  --border: #303430;
 
-    /* Backlight Tokens (Dark Mode) */
-    --backlight-color: rgba(92, 141, 71, 0.16);
-    --backlight-glow: 0 0 10px 2px rgba(92, 141, 71, 0.28);
-  }
+  /* Backlight Tokens (Dark Mode) */
+  --backlight-color: rgba(92, 141, 71, 0.16);
+  --backlight-glow: 0 0 10px 2px rgba(92, 141, 71, 0.28);
 }
 
 @layer base {
-  /* 1. 전체 컨벤션: No Scroll Bar */
+  /* 1. 전체 컨벤션: No Scroll Bar & 기본 리셋 */
   * {
     border: none;
     padding: 0;
