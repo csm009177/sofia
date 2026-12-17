@@ -16,11 +16,6 @@ export default function Header() {
               About
             </Link>
           </li>
-          <li>
-            <Link href="/contact" className="px-2 py-1 rounded">
-              Contact
-            </Link>
-          </li>
         </ul>
       </nav>
 
