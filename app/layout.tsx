@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider, useAuth } from "../lib/auth/context";
+import { AuthProvider } from "../lib/auth/context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,13 +18,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Sofia - World Best Korean Teacher",
-  description: "World Best Korean Teacher",
-  manifest: "/sofia.webmanifest",
+  title: "Sofia - World Best Teacher",
+  description: "World Best Teacher",
+  // manifest: "/sofia.webmanifest",
   icons: {
     icon: [
-      { url: "/sofia.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", type: "image/png" },
+      // { url: "/sofia.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", type: "image/x-icon" },
     ],
   },
 };
