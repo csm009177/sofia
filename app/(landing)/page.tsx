@@ -4,6 +4,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth, LoginModal } from "@/lib/auth";
 import { useLocale } from "@/components/language/LanguageToggle";
+import TeacherSection from "./sections/TeacherSection";
+import PricingSection from "./sections/PricingSection";
+import ReviewSection from "./sections/ReviewSection";
+import FooterSection from "./sections/FooterSection";
 
 export default function LandingPage() {
   const { user, isLoading } = useAuth();
@@ -122,6 +126,18 @@ export default function LandingPage() {
           ))}
         </div>
       </div>
+
+      {/* 강사 소개 섹션 */}
+      <TeacherSection />
+
+      {/* 수업 & 가격 섹션 */}
+      <PricingSection onCtaClick={() => setIsLoginOpen(true)} />
+
+      {/* 수강 후기 섹션 */}
+      <ReviewSection />
+
+      {/* 푸터 */}
+      <FooterSection />
 
       {/* 로그인 모달 (createPortal 적용됨) */}
       {isLoginOpen && <LoginModal onClose={() => setIsLoginOpen(false)} />}

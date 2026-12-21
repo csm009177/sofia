@@ -8,27 +8,26 @@
 
 ### 프로젝트 기반 세팅
 
-- [ ] Next.js App Router + TypeScript 초기 세팅 확인
-- [ ] pnpm workspace 설정 확인
-- [ ] Tailwind CSS 설정
+- [x] Next.js App Router + TypeScript 초기 세팅 확인
+- [x] pnpm workspace 설정 확인
+- [x] Tailwind CSS 설정
 - [ ] shadcn/ui 초기화 (`pnpm dlx shadcn@latest init`)
 - [ ] `.env.local` 환경 변수 파일 생성 및 키 목록 정리
-- [ ] `globals.css` — No Scrollbar CSS 전역 적용
-- [ ] Dark Mode 토글 컴포넌트 구현 (`components/darkMode/`)
-- [ ] 시스템 다크모드 연동 (ThemeInit)
-- [ ] next-intl 다국어 설정 (한국어 / 러시아어)
+- [x] `globals.css` — No Scrollbar CSS 전역 적용
+- [x] Dark Mode 토글 컴포넌트 구현 (`components/darkMode/`)
+- [x] 시스템 다크모드 연동 (ThemeInit)
+- [x] 다국어 설정 — 커스텀 LanguageToggle (ko / ru)
 
 ### 랜딩페이지 섹션 구성
 
-- [ ] 섹션 컴포넌트 구조 설계 (`app/(landing)/`)
-- [ ] Hero 섹션
-- [ ] 소개 / 강사 프로필 섹션
-- [ ] 수업 상품 & 가격 섹션 (USD 기준)
-- [ ] 수강 후기 섹션
-- [ ] CTA(행동 유도) / 체험 신청 섹션
-- [ ] 푸터 섹션
-- [ ] **데스크톱** No Floating / No Cursor Change / Back Light 호버 적용
-- [ ] **모바일** Zero Header / Only Floating UI 적용
+- [x] 섹션 컴포넌트 구조 설계 (`app/(landing)/`)
+- [x] Hero 섹션 + 핵심 가치 3카드 + CTA 버튼
+- [x] 소개 / 강사 프로필 섹션 (`sections/TeacherSection.tsx`)
+- [x] 수업 상품 & 가격 섹션 (`sections/PricingSection.tsx`, USD 기준)
+- [x] 수강 후기 섹션 (`sections/ReviewSection.tsx`)
+- [x] 푸터 섹션 (`sections/FooterSection.tsx`)
+- [x] **데스크톱** No Floating / No Cursor Change / Back Light 호버 적용 (`globals.css`)
+- [x] **모바일** Zero Header (`hidden lg:flex`) / Only Floating UI (`FloatingNav.tsx`)
 
 ### 섹션 관리 (원장·개발자용)
 
@@ -57,8 +56,9 @@
 ### 인증 플로우
 
 - [ ] 이메일 / 소셜 로그인 (Supabase Auth)
-- [ ] 로그인 모달 (`lib/auth/loginModal.tsx`)
-- [ ] 유저 메뉴 컴포넌트 (`lib/auth/userMenu.tsx`)
+- [x] 로그인 모달 (`lib/auth/loginModal.tsx`)
+- [x] 유저 메뉴 컴포넌트 (`lib/auth/userMenu.tsx`)
+- [x] AuthProvider / useAuth context (`lib/auth/context.tsx`)
 - [ ] 권한별 미들웨어 / 라우트 보호 설정
 
 ---
@@ -154,7 +154,7 @@
 
 | 단계 | 작업명 | 상태 |
 | :--- | :--- | :---: |
-| 1 | 랜딩페이지 | 🔲 미시작 |
+| 1 | 랜딩페이지 | ✅ 완료 |
 | 2 | DB 스키마 & 인증 | 🔲 미시작 |
 | 3 | 달력형 대시보드 | 🔲 미시작 |
 | 4 | 실시간 클래스룸 | 🔲 미시작 |
