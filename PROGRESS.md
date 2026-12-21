@@ -41,25 +41,26 @@
 
 ### Supabase 세팅
 
-- [ ] Supabase 프로젝트 생성 및 환경 변수 연결
-- [ ] `@supabase/supabase-js` + `@supabase/ssr` 클라이언트 설정
+- [x] Supabase 프로젝트 생성 및 환경 변수 연결 (`@supabase/supabase-js` + `@supabase/ssr` 설치, `.env.local` 생성)
+- [x] 브라우저 클라이언트 (`lib/supabase/browser.ts`)
+- [x] 서버 클라이언트 + 어드민 클라이언트 (`lib/supabase/server.ts`)
 
 ### 테이블 설계 및 RLS
 
-- [ ] `users` 테이블 — 권한 5단계 (방문자/가입자/강사/원장/개발자)
-- [ ] `classes` 테이블 — 수업 정보
-- [ ] `enrollments` 테이블 — 수강권 / 등록 내역
-- [ ] `schedules` 테이블 — 스케줄 (날짜, 시간, 담당 강사, 수강생)
-- [ ] `messages` 테이블 — 채팅 메신저
-- [ ] 각 테이블 RLS 정책 설정
+- [x] `profiles` 테이블 — 권한 4단계 (STUDENT/TUTOR/DIRECTOR/DEVELOPER) + auth 트리거
+- [x] `classes` 테이블 — 수업 정보
+- [x] `enrollments` 테이블 — 수강권 / 등록 내역
+- [x] `schedules` 테이블 — 스케줄 (날짜, 시간, 담당 강사)
+- [x] `messages` 테이블 — 채팅 메신저 + Realtime 활성화
+- [x] 각 테이블 RLS 정책 설정 (`supabase/schema.sql`)
 
 ### 인증 플로우
 
-- [ ] 이메일 / 소셜 로그인 (Supabase Auth)
+- [x] 이메일/비밀번호 로그인 (Supabase Auth — `context.tsx` 교체)
 - [x] 로그인 모달 (`lib/auth/loginModal.tsx`)
 - [x] 유저 메뉴 컴포넌트 (`lib/auth/userMenu.tsx`)
 - [x] AuthProvider / useAuth context (`lib/auth/context.tsx`)
-- [ ] 권한별 미들웨어 / 라우트 보호 설정
+- [x] 권한별 미들웨어 / 라우트 보호 설정 (`proxy.ts`)
 
 ---
 

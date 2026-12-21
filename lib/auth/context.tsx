@@ -8,17 +8,16 @@ import {
   useCallback,
   type ReactNode,
 } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { getSupabaseBrowser } from "@/lib/supabase/browser";
+import type { Profile } from "@/lib/supabase/types";
 
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: "STUDENT" | "TUTOR" | "ADMIN";
-  preferredLang: "ko" | "ru";
-}
+/** 앱 전역에서 사용하는 유저 타입 (profiles 테이블 Row) */
+export type User = Profile;
 
 interface AuthContextType {
   user: User | null;
+  session: Session | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -27,70 +26,86 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const supabase = getSupabaseBrowser();
+
+  const [user, setUser]           = useState<User | null>(null);
+  const [session, setSession]     = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // 초기 마운트 시 기존 세션 확인
-  useEffect(() => {
-    const checkSession = async () => {
-      try {
-        // TODO: 실제 API 연동 시 fetch('/api/auth/me')로 교체
-        const savedUser = localStorage.getItem("sofia_mock_user");
-        if (savedUser) {
-          setUser(JSON.parse(savedUser));
-        }
-      } catch (error) {
-        console.error("세션 확인 실패:", error);
-      } finally {
-        setIsLoading(false);
+  /** auth.users 세션이 있으면 profiles 테이블에서 프로필 조회 */
+  const fetchProfile = useCallback(
+    async (s: Session | null) => {
+      if (!s) {
+        setUser(null);
+        setSession(null);
+        return;
       }
-    };
+      setSession(s);
 
-    checkSession();
-  }, []);
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", s.user.id)
+        .single();
 
-  // 로그인 실행
-  const login = useCallback(async (email: string, _password: string) => {
-    setIsLoading(true);
-    try {
-      // TODO: 실제 API 연동 시 POST /api/auth/login 호출
-      const mockUser: User = {
-        id: "user-1",
-        name: email.split("@")[0] || "Sofia Student",
-        email,
-        role: "STUDENT",
-        preferredLang: "ko",
-      };
-      localStorage.setItem("sofia_mock_user", JSON.stringify(mockUser));
-      setUser(mockUser);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+      if (error || !data) {
+        // profiles 아직 없으면(트리거 지연) 최소 정보로 임시 세팅
+        setUser({
+          id: s.user.id,
+          name: s.user.email?.split("@")[0] ?? "user",
+          email: s.user.email ?? "",
+          role: "STUDENT",
+          preferred_lang: "ko",
+          avatar_url: null,
+          telegram_id: null,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        });
+      } else {
+        setUser(data);
+      }
+    },
+    [supabase],
+  );
 
-  // 로그아웃 실행
+  /** 초기 마운트 — 현재 세션 확인 & 세션 변화 구독 */
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session: s } }) => {
+      fetchProfile(s).finally(() => setIsLoading(false));
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, s) => {
+      fetchProfile(s);
+    });
+
+    return () => subscription.unsubscribe();
+  }, [supabase, fetchProfile]);
+
+  /** 이메일/비밀번호 로그인 */
+  const login = useCallback(
+    async (email: string, password: string) => {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw new Error(error.message);
+    },
+    [supabase],
+  );
+
+  /** 로그아웃 */
   const logout = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      // TODO: 실제 API 연동 시 POST /api/auth/logout 호출
-      localStorage.removeItem("sofia_mock_user");
-      setUser(null);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    await supabase.auth.signOut();
+  }, [supabase]);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, session, isLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth는 AuthProvider 내부에서만 사용할 수 있습니다.");
-  }
-  return context;
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth는 AuthProvider 내부에서만 사용할 수 있습니다.");
+  return ctx;
 }
