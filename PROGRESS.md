@@ -9,7 +9,8 @@
 ### 프로젝트 기반 세팅
 
 - [x] Next.js App Router + TypeScript 초기 세팅 확인
-- [x] pnpm workspace 설정 확인
+- [x] pnpm workspac| 3 | 달력형 대시보드 | ✅ 완료 |
+| 4 | 실시간 클래스룸 | ✅ 완료 |설정 확인
 - [x] Tailwind CSS 설정
 - [ ] shadcn/ui 초기화 (`pnpm dlx shadcn@latest init`)
 - [ ] `.env.local` 환경 변수 파일 생성 및 키 목록 정리
@@ -86,21 +87,23 @@
 
 ### LiveKit 세팅
 
-- [ ] LiveKit Cloud 프로젝트 생성 및 환경 변수 연결
-- [ ] `livekit-client` + `@livekit/components-react` 설치 확인
-- [ ] LiveKit 토큰 발급 API Route (`/api/livekit/token`)
+- [x] LiveKit Cloud 환경 변수 슬롯 준비 (`.env.local` — `LIVEKIT_API_KEY` 등)
+- [x] `livekit-client` + `@livekit/components-react` + `livekit-server-sdk` 설치
+- [x] LiveKit 토큰 발급 API Route (`/api/livekit/token`)
 
 ### 수업 페이지 (`/class/[id]`)
 
-- [ ] 입장 대기 화면 (카메라/마이크 권한 확인)
-- [ ] 캠 비디오 그리드 레이아웃
-- [ ] 화면 공유 기능
-- [ ] 실시간 채팅 (Supabase Realtime)
-- [ ] 오디오 전용 모드
-- [ ] WakeLock API — 화면 꺼짐 방지
+- [x] 입장 대기 화면 — 카메라/마이크 미리보기 & 토글 (`ClassroomPreview.tsx`)
+- [x] 캠 비디오 그리드 (`@livekit/components-react` VideoConference)
+- [ ] 화면 공유 기능 (LiveKit 내장 — UI 연결 필요)
+- [x] 실시간 채팅 — Supabase Realtime (`ClassroomChat.tsx`)
+- [x] 오디오 전용 모드 (대기 화면에서 선택)
+- [x] WakeLock API — 화면 꺼짐 방지
 - [ ] 참가자 목록 패널
 - [ ] 강사용 컨트롤 (참가자 음소거, 강제 퇴장)
-- [ ] **모바일** 플로팅 컨트롤 바 (Zero Header 대응)
+- [x] **모바일** 플로팅 채팅 토글 버튼 (Zero Header 대응)
+- [x] `(fullscreen)` 레이아웃 — Header 없는 몰입 환경
+- [x] `/landing` 경로 라우트 등록
 
 ---
 
