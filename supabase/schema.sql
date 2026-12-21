@@ -1,9 +1,19 @@
 -- ============================================================
--- Sofia — Supabase PostgreSQL 스키마
+-- Sofia — Supabase PostgreSQL 스키마 (재실행 안전 버전)
 -- Supabase 대시보드 > SQL Editor 에서 실행
 -- ============================================================
 
--- ── 0. 기존 객체 초기화 (재실행 안전) ──────────────────────────
+-- ── 0. 기존 객체 완전 초기화 ────────────────────────────────────
+
+-- 트리거 먼저 삭제 (테이블/함수보다 먼저)
+drop trigger if exists on_auth_user_created on auth.users;
+drop trigger if exists profiles_updated_at  on public.profiles;
+
+-- 함수 삭제
+drop function if exists public.handle_new_user() cascade;
+drop function if exists public.set_updated_at()  cascade;
+
+-- 테이블 삭제 (참조 순서 역순)
 drop table if exists public.messages    cascade;
 drop table if exists public.schedules   cascade;
 drop table if exists public.enrollments cascade;
@@ -131,9 +141,24 @@ create table public.messages (
   created_at   timestamptz not null default now()
 );
 
--- Realtime 활성화
-alter publication supabase_realtime add table public.messages;
-alter publication supabase_realtime add table public.schedules;
+-- ── 7. REALTIME ──────────────────────────────────────────────
+-- publication에 이미 추가된 경우 오류 방지
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and tablename = 'messages'
+  ) then
+    alter publication supabase_realtime add table public.messages;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and tablename = 'schedules'
+  ) then
+    alter publication supabase_realtime add table public.schedules;
+  end if;
+end $$;
 
 
 -- ── 6. RLS (Row Level Security) ──────────────────────────────
