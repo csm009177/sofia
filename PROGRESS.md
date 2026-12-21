@@ -122,8 +122,11 @@
 
 ## 💳 6단계: 결제 & 알림
 
-### 포트원 결제
+### 텔레그램 알림
 
+- [x] 텔레그램 알림 헬퍼 (`lib/telegram.ts` — `sendTelegram` / `broadcastTelegram`)
+- [x] 수업 30분 전 알림 Cron Route (`/api/cron/notify`)
+- [x] 수업 시작 시 `status: scheduled → live` 자동 전환
 - [ ] 포트원(PortOne) 계정 생성 및 환경 변수 연결
 - [ ] 달러(USD) 해외 결제 연동
 - [ ] 결제 완료 웹훅 처리 (`/api/payment/webhook`)
@@ -135,22 +138,16 @@
 - [ ] 강사별 월 정산 계산 (90% / 5% / 5%)
 - [ ] 정산 내역 페이지 (강사·원장)
 
-### 텔레그램 알림
-
-- [ ] Telegram Bot 생성 및 `TELEGRAM_BOT_TOKEN` 연결
-- [ ] 수업 시작 전 알림 (Vercel Cron 연동)
-- [ ] 결제 완료 / 스케줄 변경 알림
-
 ---
 
 ## ☁️ 7단계: 배포 & 인프라
 
 - [ ] Vercel 프로젝트 연결 및 환경 변수 등록
+- [x] Vercel Cron 설정 (`vercel.json` — 매 5분 `/api/cron/notify`)
 - [ ] Cloudflare R2 버킷 생성 및 `@aws-sdk` 연결
 - [ ] 커스텀 도메인 연결 (Vercel + Cloudflare DNS)
-- [ ] Vercel Cron 알림 작업 등록
-- [ ] PWA 설정 (`manifest.json`, Service Worker)
-- [ ] SEO 메타태그 / OG 이미지 설정
+- [x] PWA 설정 (`public/sofia.webmanifest`)
+- [x] SEO 메타태그 / OG 이미지 설정 (`app/layout.tsx`)
 
 ---
 
@@ -163,5 +160,5 @@
 | 3 | 달력형 대시보드 | � 진행 중 |
 | 4 | 실시간 클래스룸 | 🔲 미시작 |
 | 5 | 관리페이지 | ✅ 완료 |
-| 6 | 결제 & 알림 | 🔲 미시작 |
-| 7 | 배포 & 인프라 | 🔲 미시작 |
+| 6 | 결제 & 알림 | � 진행 중 |
+| 7 | 배포 & 인프라 | � 진행 중 |

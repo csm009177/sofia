@@ -1,0 +1,13 @@
+{
+  "name": "Sofia — 한국어·러시아어 화상 회화",
+  "short_name": "Sofia",
+  "description": "소규모 그룹 & 1:1 맞춤 한국어·러시아어 실시간 화상 회화",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e2e2e2",
+  "theme_color": "#294923",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+  ]
+}
