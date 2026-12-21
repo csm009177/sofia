@@ -3,6 +3,18 @@
 -- Supabase 대시보드 > SQL Editor 에서 실행
 -- ============================================================
 
+-- ── 0. 기존 객체 초기화 (재실행 안전) ──────────────────────────
+drop table if exists public.messages    cascade;
+drop table if exists public.schedules   cascade;
+drop table if exists public.enrollments cascade;
+drop table if exists public.classes     cascade;
+drop table if exists public.profiles    cascade;
+
+drop type if exists public.enrollment_status cascade;
+drop type if exists public.lesson_status     cascade;
+drop type if exists public.user_role         cascade;
+
+
 -- ── 0. ENUM 타입 ─────────────────────────────────────────────
 create type public.user_role as enum (
   'STUDENT',   -- 가입자
