@@ -13,7 +13,7 @@ export default function Home() {
   useEffect(() => {
     // 세션 검증이 끝났고 로그인 유저가 없으면 /landing으로 즉시 이동
     if (!isLoading && !user) {
-      // router.replace("/landing");
+      router.replace("/landing");
     }
   }, [user, isLoading, router]);
 
@@ -21,14 +21,12 @@ export default function Home() {
   if (isLoading || !user) {
     return (
       <main>
-        <Header />
       </main>
     );
   }
 
   return (
     <main>
-      <Header />
     </main>
   );
 }
