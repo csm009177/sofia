@@ -58,9 +58,9 @@ export async function POST(req: NextRequest) {
         .eq("id", scheduleId);
     }
 
+    const wsUrl     = process.env.LIVEKIT_URL!;
     const apiKey    = process.env.LIVEKIT_API_KEY!;
     const apiSecret = process.env.LIVEKIT_API_SECRET!;
-    const wsUrl     = process.env.NEXT_PUBLIC_LIVEKIT_URL!;
 
     const isHost =
       schedule.tutor_id === user.id ||
