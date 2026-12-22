@@ -26,10 +26,6 @@ export default function TeacherSection() {
         label: locale === "ko" ? "소그룹 맞춤 수업" : "Малые группы",
       },
       {
-        value: "2개국어",
-        label: locale === "ko" ? "한국어 · 러시아어" : "Корейский · Русский",
-      },
-      {
         value: "심리학 석사",
         label: locale === "ko" ? "세밀한 심리파악으로 학생의 학습 스타일을 이해합니다" : "Магистр психологии",
       },
