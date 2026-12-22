@@ -6,7 +6,8 @@ import LanguageToggle from "../language/LanguageToggle";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border flex justify-between p-4">
+    // 디자인 컨벤션: 데스크톱(1024px+)에서만 표시 — 모바일/태블릿은 Zero Header
+    <header className="hidden lg:flex sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-border justify-between p-4">
       <Logo name="Sofia" />
 
       <nav className="flex items-center justify-between">
