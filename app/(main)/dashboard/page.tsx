@@ -58,7 +58,7 @@ export default function DashboardPage() {
     <>
       <Header />
 
-      <main className="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 py-6 gap-6">
+      <main className="flex-1 flex flex-col max-w-5xl mx-auto w-full px-4 py-6 gap-6">
 
         {/* 환영 & 역할 뱃지 */}
         <div className="flex items-center justify-between">
