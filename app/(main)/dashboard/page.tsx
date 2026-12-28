@@ -61,7 +61,7 @@ export default function DashboardPage() {
       <main className="flex-1 flex flex-col max-w-5xl mx-auto w-full px-4 py-6 gap-6">
 
         {/* 환영 & 역할 뱃지 */}
-        <div className="flex items-center justify-between">
+        {/* <div className="flex items-center justify-between">
           <div>
             <p className="text-xs text-foreground/45">{labels.welcome}</p>
             <h1 className="text-xl font-bold text-foreground mt-0.5">
@@ -71,10 +71,10 @@ export default function DashboardPage() {
           <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
             {roleLabel}
           </span>
-        </div>
+        </div> */}
 
         {/* 요약 카드 */}
-        <div className="grid grid-cols-2 gap-3">
+        {/* <div className="grid grid-cols-2 gap-3">
           <div className="p-4 rounded-2xl bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.4)] flex flex-col gap-1">
             <span className="text-xs text-foreground/45">{labels.thisMonth}</span>
             <span className="text-2xl font-bold text-foreground">
@@ -87,7 +87,7 @@ export default function DashboardPage() {
               {isLoading ? "…" : upcoming.length}
             </span>
           </div>
-        </div>
+        </div> */}
 
         {/* 에러 */}
         {error && (
