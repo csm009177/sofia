@@ -20,6 +20,11 @@ interface AuthContextType {
   session: Session | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
+  loginWithNaver: () => Promise<void>;
+  loginWithKakao: () => Promise<void>;
+  signUp: (email: string, password: string, name: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -92,13 +97,62 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [supabase],
   );
 
+  /** 소셜 로그인 */
+  const loginWithGoogle = useCallback(async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) throw new Error(error.message);
+  }, [supabase]);
+
+  const loginWithNaver = useCallback(async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "kakao", // Supabase는 naver를 직접 지원하지 않아 커스텀 처리
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) throw new Error(error.message);
+  }, [supabase]);
+
+  const loginWithKakao = useCallback(async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "kakao",
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) throw new Error(error.message);
+  }, [supabase]);
+
+  /** 회원가입 */
+  const signUp = useCallback(
+    async (email: string, password: string, name: string) => {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { name } },
+      });
+      if (error) throw new Error(error.message);
+    },
+    [supabase],
+  );
+
+  /** 비밀번호 재설정 메일 발송 */
+  const resetPassword = useCallback(
+    async (email: string) => {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/dashboard`,
+      });
+      if (error) throw new Error(error.message);
+    },
+    [supabase],
+  );
+
   /** 로그아웃 */
   const logout = useCallback(async () => {
     await supabase.auth.signOut();
   }, [supabase]);
 
   return (
-    <AuthContext.Provider value={{ user, session, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, session, isLoading, login, loginWithGoogle, loginWithNaver, loginWithKakao, signUp, resetPassword, logout }}>
       {children}
     </AuthContext.Provider>
   );

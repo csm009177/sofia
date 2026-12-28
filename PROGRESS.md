@@ -59,6 +59,11 @@
 
 - [x] 이메일/비밀번호 로그인 (Supabase Auth — `context.tsx` 교체)
 - [x] 로그인 모달 (`lib/auth/loginModal.tsx`)
+- [x] 회원가입 뷰 (모달 내 view 전환 — `signup`)
+- [x] 비밀번호 재설정 뷰 (모달 내 view 전환 — `reset`)
+- [x] Google 소셜 로그인 (`loginWithGoogle` — Supabase OAuth)
+- [x] Naver 소셜 로그인 버튼 UI (Custom OAuth 연동 필요)
+- [x] Kakao 소셜 로그인 (`loginWithKakao` — Supabase OAuth)
 - [x] 유저 메뉴 컴포넌트 (`lib/auth/userMenu.tsx`)
 - [x] AuthProvider / useAuth context (`lib/auth/context.tsx`)
 - [x] 권한별 미들웨어 / 라우트 보호 설정 (`proxy.ts`)
