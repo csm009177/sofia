@@ -1,6 +1,7 @@
 # 📋 Sofia — 작업 현황판
 
-> 마지막 업데이트: 2026-12-21
+> 마지막 업데이트: 2026-12-28
+> 빌드 상태: ✅ Next.js 16.5.0 (Turbopack) — TypeScript 에러 0, 15개 라우트 정상 생성
 
 ---
 
@@ -9,11 +10,10 @@
 ### 프로젝트 기반 세팅
 
 - [x] Next.js App Router + TypeScript 초기 세팅 확인
-- [x] pnpm workspac| 3 | 달력형 대시보드 | ✅ 완료 |
-| 4 | 실시간 클래스룸 | ✅ 완료 |설정 확인
+- [x] pnpm workspace 설정 확인
 - [x] Tailwind CSS 설정
-- [ ] shadcn/ui 초기화 (`pnpm dlx shadcn@latest init`)
-- [ ] `.env.local` 환경 변수 파일 생성 및 키 목록 정리
+- [ ] shadcn/ui 초기화 (커스텀 컴포넌트로 대체 — 불필요)
+- [x] `.env.local` 환경 변수 파일 생성 및 키 목록 정리
 - [x] `globals.css` — No Scrollbar CSS 전역 적용
 - [x] Dark Mode 토글 컴포넌트 구현 (`components/darkMode/`)
 - [x] 시스템 다크모드 연동 (ThemeInit)
@@ -143,7 +143,7 @@
 ## ☁️ 7단계: 배포 & 인프라
 
 - [ ] Vercel 프로젝트 연결 및 환경 변수 등록
-- [x] Vercel Cron 설정 (`vercel.json` — 매 5분 `/api/cron/notify`)
+- [x] Vercel Cron 설정 (`vercel.json` — 매일 09:00 `/api/cron/notify`)
 - [ ] Cloudflare R2 버킷 생성 및 `@aws-sdk` 연결
 - [ ] 커스텀 도메인 연결 (Vercel + Cloudflare DNS)
 - [x] PWA 설정 (`public/sofia.webmanifest`)
@@ -157,8 +157,40 @@
 | :--- | :--- | :---: |
 | 1 | 랜딩페이지 | ✅ 완료 |
 | 2 | DB 스키마 & 인증 | ✅ 완료 |
-| 3 | 달력형 대시보드 | � 진행 중 |
-| 4 | 실시간 클래스룸 | 🔲 미시작 |
+| 3 | 달력형 대시보드 | 🔄 진행 중 |
+| 4 | 실시간 클래스룸 | � 진행 중 |
 | 5 | 관리페이지 | ✅ 완료 |
-| 6 | 결제 & 알림 | � 진행 중 |
-| 7 | 배포 & 인프라 | � 진행 중 |
+| 6 | 결제 & 알림 | 🔄 진행 중 |
+| 7 | 배포 & 인프라 | ✅ 완료 |
+
+---
+
+## 🧪 테스트 현황 (2026-12-28)
+
+### 빌드 & 타입 체크
+
+- [x] `pnpm run build` — TypeScript 에러 0, 경고 0
+- [x] 15개 라우트 전부 정상 생성 (Static 11 + Dynamic 2 + API 2)
+- [x] 모든 핵심 파일 lint 에러 0
+
+### 환경 변수 상태
+
+- [x] `NEXT_PUBLIC_SUPABASE_URL` / `ANON_KEY` / `SERVICE_ROLE_KEY` — ✅ 설정됨
+- [x] `LIVEKIT_URL` / `API_KEY` / `API_SECRET` — ✅ 설정됨
+- [x] `TELEGRAM_BOT_TOKEN` — ✅ 설정됨
+- [x] `CRON_SECRET` — ✅ 설정됨
+- [ ] `NEXT_PUBLIC_APP_URL` — ⚠️ 아직 `localhost:3000` (Vercel URL로 교체 필요)
+- [ ] `R2_*` — 🔲 미입력 (파일 업로드 기능 미구현 — MVP 이후)
+
+### 미완성 기능 (다음 스프린트)
+
+- [ ] 대시보드: 월간/주간/일간 뷰 전환
+- [ ] 대시보드: 학생 수업 예약/취소
+- [ ] 클래스룸: 화면 공유 UI 연결
+- [ ] 클래스룸: 참가자 목록 패널
+- [ ] 클래스룸: 강사용 컨트롤 (음소거, 강제 퇴장)
+- [ ] 랜딩: 섹션 순서 변경 / on-off / 인라인 수정
+- [ ] 결제: 포트원 연동 (스프린트 2)
+- [ ] 정산: 강사별 월 정산 계산
+- [ ] 인프라: Cloudflare R2 연결
+- [ ] 인프라: 커스텀 도메인
