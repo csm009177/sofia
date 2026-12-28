@@ -150,50 +150,60 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
   return (
     <div className="w-full flex flex-col gap-3">
       {/* ── 상단 네비게이션 ── */}
-      <div className="flex items-center justify-between px-1">
-        {/* 좌: prev / NOW / next */}
+
+      {/* 데스크톱: 가로 한 줄 */}
+      <div className="hidden lg:flex items-center justify-between px-1">
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={prevMonth}
-            aria-label="이전 달"
-            className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none"
-          >
+          <button type="button" onClick={prevMonth} aria-label="이전 달"
+            className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none">
             ‹
           </button>
-          <button
-            type="button"
-            onClick={goNow}
-            className="h-9 px-3 rounded-full bg-primary text-primary-foreground text-xs font-bold tracking-wide"
-          >
+          <button type="button" onClick={goNow}
+            className="h-9 px-3 rounded-full bg-primary text-primary-foreground text-xs font-bold tracking-wide">
             NOW
           </button>
-          <button
-            type="button"
-            onClick={nextMonth}
-            aria-label="다음 달"
-            className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none"
-          >
+          <button type="button" onClick={nextMonth} aria-label="다음 달"
+            className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none">
+            ›
+          </button>
+        </div>
+        <h2 className="text-2xl font-black text-foreground tracking-tight">{monthLabel}</h2>
+        <div className="flex items-center rounded-full border border-foreground/15 overflow-hidden text-xs font-semibold">
+          {(["month", "week", "day"] as ViewMode[]).map((v) => (
+            <button key={v} type="button" onClick={() => setViewMode(v)}
+              className={`px-3 py-1.5 transition-colors ${viewMode === v ? "bg-primary text-primary-foreground" : "text-foreground/50 hover:text-foreground"}`}>
+              {viewLabels[v]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 모바일: 세로 3행 */}
+      <div className="lg:hidden flex flex-col items-center gap-2 px-1">
+        {/* 1행: 월 타이틀 */}
+        <h2 className="text-3xl font-black text-foreground tracking-tight">{monthLabel}</h2>
+
+        {/* 2행: 이전/NOW/다음 */}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={prevMonth} aria-label="이전 달"
+            className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
+            ‹
+          </button>
+          <button type="button" onClick={goNow}
+            className="h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold tracking-wide">
+            NOW
+          </button>
+          <button type="button" onClick={nextMonth} aria-label="다음 달"
+            className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
             ›
           </button>
         </div>
 
-        {/* 중앙: 월 타이틀 */}
-        <h2 className="text-2xl font-black text-foreground tracking-tight">{monthLabel}</h2>
-
-        {/* 우: view 토글 */}
+        {/* 3행: view 토글 */}
         <div className="flex items-center rounded-full border border-foreground/15 overflow-hidden text-xs font-semibold">
           {(["month", "week", "day"] as ViewMode[]).map((v) => (
-            <button
-              key={v}
-              type="button"
-              onClick={() => setViewMode(v)}
-              className={`px-3 py-1.5 transition-colors ${
-                viewMode === v
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground/50 hover:text-foreground"
-              }`}
-            >
+            <button key={v} type="button" onClick={() => setViewMode(v)}
+              className={`px-4 py-2 transition-colors ${viewMode === v ? "bg-primary text-primary-foreground" : "text-foreground/50"}`}>
               {viewLabels[v]}
             </button>
           ))}
