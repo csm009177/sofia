@@ -43,9 +43,15 @@ export default function LanguageToggle() {
       type="button"
       onClick={toggleLanguage}
       aria-label={locale === "ko" ? "러시아어로 전환" : "Переключить на корейский"}
-      className="px-3 py-1.5 rounded-lg text-sm font-semibold tracking-wide text-foreground"
+      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold text-foreground/70 hover:text-foreground transition-colors"
     >
-      {locale === "ko" ? "KR" : "RU"}
+      {/* 지구본 아이콘 */}
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </svg>
+      {locale === "ko" ? "한국어" : "Русский"}
     </button>
   );
 }
