@@ -138,7 +138,6 @@ export default function FloatingNav() {
     : { position: "fixed", right: 20, bottom: 24 };
 
   const circleCls = "w-11 h-11 rounded-full bg-surface border border-foreground/10 shadow-[0_2px_10px_rgba(0,0,0,0.12)] flex items-center justify-center text-foreground/70 active:scale-95 transition-transform";
-  const labelCls  = "text-[11px] font-medium text-foreground/50 bg-surface border border-foreground/10 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap";
 
   return createPortal(
     <div data-floatnav="" className="lg:hidden z-50 select-none" style={wrapStyle}>
@@ -150,7 +149,7 @@ export default function FloatingNav() {
 
         {/* 테마 */}
         <div className="flex items-center gap-2">
-          <span className={labelCls}>테마</span>
+          
           <button type="button" onClick={toggleDark} aria-label="다크모드 전환" className={circleCls}>
             {isDark ? (
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -166,7 +165,6 @@ export default function FloatingNav() {
 
         {/* 언어 */}
         <div className="flex items-center gap-2">
-          <span className={labelCls}>언어</span>
           <button type="button" onClick={toggleLang} aria-label="언어 전환" className={circleCls}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
@@ -176,7 +174,6 @@ export default function FloatingNav() {
 
         {/* 계정 */}
         <div className="flex items-center gap-2">
-          <span className={labelCls}>계정</span>
           {user ? (
             <button type="button" onClick={handleLogout} aria-label="로그아웃" className={circleCls}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
