@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useLocale } from "@/components/language/LanguageToggle";
 import { useSchedules } from "@/features/schedules/useSchedules";
+import type { ScheduleWithDetails } from "@/features/schedules/useSchedules";
 import Calendar from "@/components/calendar/Calendar";
 import CalendarFAB from "@/components/calendar/CalendarFAB";
 import Header from "@/components/header/Header";
@@ -14,6 +15,54 @@ const ROLE_LABEL: Record<string, { ko: string; ru: string }> = {
   DIRECTOR:  { ko: "원장",    ru: "Директор" },
   DEVELOPER: { ko: "개발자",  ru: "Разработчик" },
 };
+
+// 샘플 데이터 — Figma 디자인 기준 (2026년 12월)
+const SAMPLE_SCHEDULES: ScheduleWithDetails[] = [
+  // 단일 일정 먼저 정렬하여 slot 0 우선 획득
+  {
+    id: "s3", class_id: "cls-3", tutor_id: "t1",
+    starts_at: "2026-12-14T10:00:00.000Z", ends_at: "2026-12-14T12:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-3", title: "러시아어 문화 특강", max_students: 10 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+  {
+    id: "s4", class_id: "cls-4", tutor_id: "t1",
+    starts_at: "2026-12-16T10:00:00.000Z", ends_at: "2026-12-16T12:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-4", title: "러시아어 과제 제출", max_students: 10 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+  {
+    id: "s5", class_id: "cls-5", tutor_id: "t1",
+    starts_at: "2026-12-17T10:00:00.000Z", ends_at: "2026-12-17T12:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-5", title: "한국어 발음 교정", max_students: 10 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+  {
+    id: "s6", class_id: "cls-6", tutor_id: "t1",
+    starts_at: "2026-12-19T10:00:00.000Z", ends_at: "2026-12-19T12:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-6", title: "한국어 중간고사", max_students: 10 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+  // 다일 일정 (더 긴 span, slot 1이상)
+  {
+    id: "s1", class_id: "cls-1", tutor_id: "t1",
+    starts_at: "2026-12-02T10:00:00.000Z", ends_at: "2026-12-13T12:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-1", title: "러시아어 초급 - 기초 문법", max_students: 15 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+  {
+    id: "s2", class_id: "cls-2", tutor_id: "t1",
+    starts_at: "2026-12-04T14:00:00.000Z", ends_at: "2026-12-24T16:00:00.000Z",
+    status: "scheduled", livekit_room: null,
+    class: { id: "cls-2", title: "한국어 중급 - 회화 연습", max_students: 15 },
+    tutor: { id: "t1", name: "강사1", avatar_url: null },
+  },
+];
 
 export default function DashboardPage() {
   const { user, isLoading: authLoading } = useAuth();
@@ -31,6 +80,11 @@ export default function DashboardPage() {
 
   const handlePrevMonth = () => month === 1 ? (setYear(year - 1), setMonth(12)) : setMonth(month - 1);
   const handleNextMonth = () => month === 12 ? (setYear(year + 1), setMonth(1)) : setMonth(month + 1);
+
+  // 실데이터가 없는 2026년 12월에는 샘플 데이터 표시
+  const displaySchedules = !isLoading && schedules.length === 0 && year === 2026 && month === 12
+    ? SAMPLE_SCHEDULES
+    : schedules;
 
   const labels = {
     welcome:   locale === "ko" ? "안녕하세요" : "Добро пожаловать",
@@ -117,7 +171,7 @@ export default function DashboardPage() {
             <Calendar
               year={year}
               month={month}
-              schedules={schedules}
+              schedules={displaySchedules}
               onMonthChange={(y, m) => { setYear(y); setMonth(m); }}
             />
           )}

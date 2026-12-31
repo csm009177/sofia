@@ -12,15 +12,15 @@ interface CalendarProps {
   onMonthChange: (year: number, month: number) => void;
 }
 
-// class_id → color (순환)
+// class_id → color 순환 (Figma 스펙)
 const BAR_COLORS = [
-  "bg-[#5b8def] text-white",
-  "bg-[#a855f7] text-white",
-  "bg-[#22c55e] text-white",
-  "bg-[#f43f5e] text-white",
-  "bg-[#f97316] text-white",
-  "bg-[#06b6d4] text-white",
-  "bg-[#eab308] text-white",
+  "bg-[#525BE8] text-white", // blue-indigo
+  "bg-[#8242F5] text-white", // purple
+  "bg-[#1E90B8] text-white", // teal
+  "bg-[#1F9D63] text-white", // green
+  "bg-[#1F9D63] text-white", // green (dup)
+  "bg-[#D94141] text-white", // red
+  "bg-[#f97316] text-white", // orange
 ];
 
 const STATUS_OVERRIDE: Record<string, string> = {
@@ -51,17 +51,28 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
   const firstDow = useMemo(() => new Date(year, month - 1, 1).getDay(), [year, month]);
   const lastDate  = useMemo(() => new Date(year, month, 0).getDate(), [year, month]);
 
-  // 6×7 그리드 (null = 빈 칸)
+  // 셀 타입: 현재 달 / 이전 달 오버플로우 / 다음 달 오버플로우
+  type Cell = { day: number; type: "curr" | "prev" | "next" };
+
+  // 6×7 그리드 (오버플로우 날짜 포함)
   const cells = useMemo(() => {
-    const grid: (number | null)[] = [];
-    for (let i = 0; i < firstDow; i++) grid.push(null);
-    for (let d = 1; d <= lastDate; d++) grid.push(d);
-    while (grid.length % 7 !== 0) grid.push(null);
+    const grid: Cell[] = [];
+    const prevLastDate = new Date(year, month - 1, 0).getDate();
+    for (let i = firstDow - 1; i >= 0; i--) {
+      grid.push({ day: prevLastDate - i, type: "prev" });
+    }
+    for (let d = 1; d <= lastDate; d++) {
+      grid.push({ day: d, type: "curr" });
+    }
+    let nextDay = 1;
+    while (grid.length % 7 !== 0) {
+      grid.push({ day: nextDay++, type: "next" });
+    }
     return grid;
-  }, [firstDow, lastDate]);
+  }, [firstDow, lastDate, year, month]);
 
   const weeks = useMemo(() => {
-    const rows: (number | null)[][] = [];
+    const rows: Cell[][] = [];
     for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
     return rows;
   }, [cells]);
@@ -92,7 +103,14 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
 
     const bars: Bar[] = [];
 
-    for (const s of schedules) {
+    // 짧은 이벤트 먼저 처리 → slot 0 우선 획득으로 레이아웃 최적화
+    const sortedSchedules = [...schedules].sort((a, b) => {
+      const aDur = new Date(a.ends_at).getTime() - new Date(a.starts_at).getTime();
+      const bDur = new Date(b.ends_at).getTime() - new Date(b.starts_at).getTime();
+      return aDur - bDur;
+    });
+
+    for (const s of sortedSchedules) {
       const startDate = new Date(s.starts_at);
       const endDate   = new Date(s.ends_at);
 
@@ -152,7 +170,7 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
   return (
     <div className="w-full flex flex-col gap-3">
       {/* ── 모바일 네비게이션: < 월 > 한 줄 ── */}
-      <div className="md:hidden flex items-center justify-between px-1">
+      <div className="md:hidden flex items-center justify-between bg-surface border border-foreground/8 rounded-2xl px-5 py-3">
         <button type="button" onClick={prevMonth} aria-label="이전 달"
           className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
           ‹
@@ -165,7 +183,7 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
       </div>
 
       {/* ── 태블릿·데스크톱 네비게이션 ── */}
-      <div className="hidden md:flex items-center justify-between px-1">
+      <div className="hidden md:flex items-center justify-between bg-surface border border-foreground/8 rounded-2xl px-5 py-3">
         <div className="flex items-center gap-1">
           <button type="button" onClick={prevMonth} aria-label="이전 달"
             className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none">
@@ -181,10 +199,12 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
           </button>
         </div>
         <h2 className="text-2xl font-black text-foreground tracking-tight">{monthLabel}</h2>
-        <div className="flex items-center rounded-full border border-foreground/15 overflow-hidden text-xs font-semibold">
+        <div className="flex items-center rounded-full overflow-hidden text-xs font-semibold">
           {(["month", "week", "day"] as ViewMode[]).map((v) => (
             <button key={v} type="button" onClick={() => setViewMode(v)}
-              className={`px-3 py-1.5 transition-colors ${viewMode === v ? "bg-primary text-primary-foreground" : "text-foreground/50 hover:text-foreground"}`}>
+              className={`px-3 py-1.5 transition-opacity bg-primary text-primary-foreground ${
+                viewMode === v ? "opacity-100" : "opacity-60 hover:opacity-80"
+              }`}>
               {viewLabels[v]}
             </button>
           ))}
@@ -194,12 +214,12 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
       {/* ── 캘린더 카드 ── */}
       <div className="rounded-2xl border border-foreground/8 bg-surface overflow-hidden">
         {/* 요일 헤더 */}
-        <div className="grid grid-cols-7 border-b border-foreground/8 bg-foreground/3">
+        <div className="grid grid-cols-7 border-b border-foreground/8 bg-[#EBEBEB] dark:bg-foreground/5">
           {days.map((d, i) => (
             <div
               key={d}
               className={`py-2.5 text-center text-xs font-semibold tracking-wide border-r last:border-r-0 border-foreground/8 ${
-                i === 0 ? "text-red-400/80" : i === 6 ? "text-primary/70" : "text-foreground/50"
+                i === 0 ? "text-red-400/80" : i === 6 ? "text-[#525BE8]/80" : "text-foreground/50"
               }`}
             >
               {d}
@@ -219,24 +239,28 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
               style={{ height: rowH }}
             >
               {/* 날짜 숫자 */}
-              {week.map((day, colIdx) => (
+              {week.map((cell, colIdx) => (
                 <div
                   key={colIdx}
                   className="border-r last:border-r-0 border-foreground/8 pt-1 pr-2"
                 >
-                  {day && (
+                  {cell.type === "curr" ? (
                     <span
                       className={`block text-sm leading-none w-6 ml-auto rounded-full text-center py-0.5 ${
-                        isToday(day)
+                        isToday(cell.day)
                           ? "bg-primary text-primary-foreground font-bold"
                           : colIdx === 0
                           ? "text-red-400/80"
                           : colIdx === 6
-                          ? "text-primary/80"
+                          ? "text-[#525BE8]/80"
                           : "text-foreground/70"
                       }`}
                     >
-                      {day}
+                      {String(cell.day).padStart(2, "0")}
+                    </span>
+                  ) : (
+                    <span className="block text-sm leading-none w-6 ml-auto text-center py-0.5 text-foreground/25">
+                      {String(cell.day).padStart(2, "0")}
                     </span>
                   )}
                 </div>

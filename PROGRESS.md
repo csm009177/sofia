@@ -109,6 +109,16 @@
 - [x] **[CAL-6]** 캘린더 그리드 디자인 개선 (`Calendar.tsx`)
   - 요일 헤더 배경색 추가 (tinted surface)
   - 이벤트 바 radius · 색상 인덱스 수정
+- [x] **[CAL-7]** 네비게이션 섹션 카드 래퍼 (`Calendar.tsx`)
+  - 모바일·태블릿·데스크톱 nav 모두 `bg-surface border border-foreground/8 rounded-2xl px-5 py-3` 카드로 감쌈
+  - 그리드 카드와 시각적으로 분리된 별도 컴포넌트 외형
+- [x] **[CAL-8]** 이전·다음 달 오버플로우 날짜 표시 (`Calendar.tsx`)
+  - 셀 타입 `Cell = { day: number; type: "curr" | "prev" | "next" }` 도입
+  - 첫 번째 행의 이전 달 날짜 (예: 29, 30) → `text-foreground/25` 회색 표시
+  - 마지막 행의 다음 달 날짜 (예: 01, 02) → 동일 회색
+- [x] **[CAL-9]** 날짜 숫자 2자리 포맷 (`Calendar.tsx`)
+  - `{day}` → `{String(cell.day).padStart(2, "0")}` (01, 02 … 31)
+  - 오버플로우 날짜에도 동일 포맷 적용
 
 ---
 
