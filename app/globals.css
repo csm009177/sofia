@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* 클래스 기반 다크 모드 활성화 (.dark 클래스가 html에 붙을 때 동작) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   1. 디자인 토큰 (Figma 다크/라이트 시안 기반)
+   ========================================= */
+:root {
+  /* 배경 및 서피스 */
+  --bg-page: #E2E2E2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-sub: #EBEBEB;
+  --border-subtle: #E5E5E5;
+
+  /* 텍스트 */
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --text-muted: #A3A3A3;
+  --text-inverse: #FFFFFF;
+
+  /* 포인트 컬러 (딥 그린) */
+  --accent-primary: #2E4F21;
+  --accent-hover: #3B642B;
+
+  /* 일정(Event) 공통 컬러 */
+  --event-purple: #8242F5;
+  --event-blue: #525BE8;
+  --event-green: #1F9D63;
+  --event-cyan: #1E90B8;
+  --event-red: #D94141;
+
+  /* 데스크톱 호버 백라이트 효과 */
+  --backlight-glow: rgba(46, 79, 33, 0.25);
+  --backlight-surface: rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  /* 배경 및 서피스 */
+  --bg-page: #121412;
+  --bg-surface: #1B1E1B;
+  --bg-surface-sub: #222C21;
+  --border-subtle: #262A26;
+
+  /* 텍스트 */
+  --text-primary: #FFFFFF;
+  --text-secondary: #D0D0D0;
+  --text-muted: #5C615C;
+  --text-inverse: #FFFFFF;
+
+  /* 포인트 컬러 (올리브/포레스트 그린) */
+  --accent-primary: #5C8D47;
+  --accent-hover: #6DA355;
+
+  /* 데스크톱 호버 백라이트 효과 */
+  --backlight-glow: rgba(92, 141, 71, 0.45);
+  --backlight-surface: rgba(255, 255, 255, 0.06);
+}
+
+/* Tailwind 유틸리티 클래스 매핑 */
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-sub: var(--bg-surface-sub);
+  --color-subtle: var(--border-subtle);
+
+  --color-ink: var(--text-primary);
+  --color-ink-sub: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+
+  --color-brand: var(--accent-primary);
+  --color-brand-hover: var(--accent-hover);
+
+  --color-ev-purple: var(--event-purple);
+  --color-ev-blue: var(--event-blue);
+  --color-ev-green: var(--event-green);
+  --color-ev-cyan: var(--event-cyan);
+  --color-ev-red: var(--event-red);
+}
+
+/* =========================================
+   2. 전역 컨벤션: No Scrollbar & 기본 스타일
+   ========================================= */
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  /* 스크롤 기능은 유지하되 스크롤바 시각적 제거 */
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Chrome, Safari, Opera 스크롤바 제거 */
+*::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   3. 데스크톱 전용 컨벤션 (1280px 이상)
+      - No Cursor Change
+      - Hover 시 Back Light 대체
+   ========================================= */
+@media (min-width: 1280px) {
+  /* 모든 요소에서 포인터/텍스트 커서 변경 차단 */
+  *,
+  *::before,
+  *::after,
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  label {
+    cursor: default !important;
+  }
+
+  /* 클릭 가능한 인터랙티브 요소 전용 백라이트 클래스 */
+  .interactive-backlight {
+    position: relative;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .interactive-backlight:hover {
+    box-shadow: 0 0 16px 2px var(--backlight-glow);
+  }
+
+  /* 텍스트/메뉴 아이템용 은은한 배경 백라이트 */
+  .surface-backlight {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .surface-backlight:hover {
+    background-color: var(--backlight-surface);
+    box-shadow: 0 0 12px 0 var(--backlight-glow);
+  }
+}
+
+/* =========================================
+   4. 브레이크포인트 제어 유틸리티
+      - 데스크톱(1280px~): No Floating Things
+      - 모바일/태블릿(~1279px): Zero Header (Only Floating UI)
+   ========================================= */
+@media (min-width: 1280px) {
+  .mobile-floating-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1279px) {
+  .desktop-header-only {
+    display: none !important;
+  }
+}
