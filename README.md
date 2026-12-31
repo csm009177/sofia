@@ -23,6 +23,7 @@
     - 커서 모양 변경 금지 (`cursor: default`), 호버 시 백라이트(`.interactive-backlight`) 효과로 피드백 제공
   - **모바일 / 태블릿 (`1279px` 이하):**
     - 상단 헤더 제거 (`Zero Header Component`)
+    - 플로팅 UI의 작동방식 : 프레스 홀드 형태
     - 모든 내비게이션과 컨트롤을 플로팅 UI(`.mobile-floating-only`)로 처리
 
 ---
