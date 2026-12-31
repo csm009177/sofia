@@ -441,21 +441,23 @@ export function CalendarDashboard() {
       <div className="rounded-2xl border border-subtle bg-surface p-3.5 shadow-[0_18px_34px_rgba(0,0,0,0.22)]">
         <div className="mb-2 px-2 text-right text-[11px] text-ink-muted">{monthLabel}</div>
 
-        <div className="mb-1.5 grid grid-cols-7 gap-1 text-center text-[11px]">
-          {WEEKDAY_LABELS[locale].map((label, index) => (
-            <div
-              key={label}
-              className={`rounded-md bg-[#222c21] px-2 py-1 ${
-                index === 0
-                  ? "text-[#d97373]"
-                  : index === 6
-                    ? "text-[#5b84ff]"
-                    : "text-[#b8b8b8]"
-              }`}
-            >
-              {label}
-            </div>
-          ))}
+        <div className="mb-1.5 rounded-md bg-[#222c21] px-2 py-1">
+          <div className="grid grid-cols-7 text-center text-[11px]">
+            {WEEKDAY_LABELS[locale].map((label, index) => (
+              <div
+                key={label}
+                className={`${
+                  index === 0
+                    ? "text-[#d97373]"
+                    : index === 6
+                      ? "text-[#5b84ff]"
+                      : "text-[#b8b8b8]"
+                }`}
+              >
+                {label}
+              </div>
+            ))}
+          </div>
         </div>
 
         {view === "month" ? (
@@ -477,7 +479,8 @@ export function CalendarDashboard() {
                           key={`${segment.event.id}-${segment.startCol}-${segment.endCol}`}
                           type="button"
                           onClick={() => setSelectedEvent(segment.event)}
-                          className={`${CATEGORY_CLASS[segment.event.category]} rounded-[5px] px-2 text-left text-[8px] leading-[18px] tracking-tight`}
+                          title={segment.event.title}
+                          className={`calendar-event-pill ${CATEGORY_CLASS[segment.event.category]} rounded-[5px] px-2 text-left text-[8px] leading-[18px] tracking-tight`}
                           style={{
                             gridColumn: `${segment.startCol + 1} / span ${segment.span}`,
                             gridRow: segment.row + 1,
@@ -497,7 +500,7 @@ export function CalendarDashboard() {
                       return (
                         <div
                           key={date.toISOString()}
-                          className="min-h-[82px] border-r border-t border-subtle p-1.5 text-[10px] last:border-r-0"
+                          className="calendar-day-cell border-r border-t border-subtle p-1.5 text-[10px] last:border-r-0"
                         >
                           <span
                             className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 ${
@@ -546,7 +549,8 @@ export function CalendarDashboard() {
                           key={event.id}
                           type="button"
                           onClick={() => setSelectedEvent(event)}
-                          className={`${CATEGORY_CLASS[event.category]} w-full rounded-md px-2 py-1 text-left text-[11px]`}
+                          title={event.title}
+                          className={`calendar-event-pill ${CATEGORY_CLASS[event.category]} w-full rounded-md px-2 py-1 text-left text-[11px]`}
                         >
                           {event.title}
                         </button>

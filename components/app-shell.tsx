@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
-import { ALL_ROLES } from "@/lib/rbac";
 import { useAppUi } from "@/components/app-providers";
 
 type Copy = {
@@ -70,24 +69,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             SOFIA
           </div>
 
-          <nav className="flex items-center gap-3 justify-self-center border-x border-subtle px-9">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-label={item.label}
-                className={`interactive-backlight relative h-2.5 w-2.5 rounded-full transition-all ${
-                  isActive(pathname, item.href)
-                    ? "bg-[#f56be7] shadow-[0_0_0_2px_rgba(245,107,231,0.2)]"
-                    : "bg-[#5c615c]"
-                }`}
-              >
-                {isActive(pathname, item.href) ? (
-                  <span className="absolute -bottom-2 left-1/2 h-0.5 w-2 -translate-x-1/2 rounded-full bg-[#f56be7]" />
-                ) : null}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex items-center justify-self-center border-x border-subtle px-24">
+            <span className="relative inline-flex h-3 w-3 items-center justify-center rounded-full border border-[#f56be7] bg-[#f56be7]/20">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f56be7]" />
+              <span className="absolute -bottom-2 h-0.5 w-3 rounded-full bg-[#f56be7]" />
+            </span>
+          </div>
 
           <div className="flex items-center justify-self-end gap-1.5 text-xs">
             <button
@@ -104,20 +91,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               {locale === "ko" ? "Русский" : "한국어"}
             </button>
-            <label className="rounded-full border border-subtle px-3 py-2 text-ink-sub">
-              {copy.roleLabel}
-              <select
-                className="ml-2 bg-transparent"
-                value={role}
-                onChange={(event) => setRole(event.target.value as (typeof ALL_ROLES)[number])}
-              >
-                {ALL_ROLES.map((code) => (
-                  <option key={code} value={code}>
-                    {code}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {!isDashboard ? (
+              <label className="rounded-full border border-subtle px-3 py-2 text-ink-sub">
+                {copy.roleLabel}
+                <select
+                  className="ml-2 bg-transparent"
+                  value={role}
+                  onChange={(event) => setRole(event.target.value as typeof role)}
+                >
+                  <option value="GUEST">GUEST</option>
+                  <option value="STUDENT">STUDENT</option>
+                  <option value="INSTRUCTOR">INSTRUCTOR</option>
+                  <option value="DIRECTOR">DIRECTOR</option>
+                  <option value="DEV">DEV</option>
+                </select>
+              </label>
+            ) : null}
             <div className="ml-1 flex items-center gap-2 rounded-full border border-subtle px-2 py-1 text-[10px] text-ink-sub">
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand text-ink-inverse">
                 김
@@ -131,7 +120,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className={`mx-auto min-h-screen w-full px-4 pb-28 pt-6 xl:px-6 xl:pt-24 ${isDashboard ? "max-w-[1640px]" : "max-w-7xl"}`}>
+      <main
+        className={`mx-auto min-h-screen w-full px-4 pb-28 pt-6 xl:px-6 ${
+          isDashboard ? "max-w-[1640px] xl:pt-[82px]" : "max-w-7xl xl:pt-24"
+        }`}
+      >
         {denied ? (
           <div className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
             {copy.deniedMessage}
