@@ -62,40 +62,43 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen text-ink">
-      <header className="desktop-header-only fixed inset-x-0 top-0 z-30 border-b border-subtle bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6">
-          <div className="font-semibold tracking-wide">SOFIA</div>
-          <nav className="flex items-center gap-2">
+      <header className="desktop-header-only fixed inset-x-0 top-0 z-30 border-b border-subtle bg-page/95 backdrop-blur-md">
+        <div className="mx-auto grid h-16 w-full max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-6">
+          <div className="text-[38px] leading-none tracking-tight text-[#d0d0d0]" style={{ fontFamily: '"Times New Roman", serif' }}>
+            SOFIA
+          </div>
+
+          <nav className="flex items-center gap-3 justify-self-center">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`interactive-backlight rounded-full px-3 py-2 text-sm transition-colors ${
+                aria-label={item.label}
+                className={`interactive-backlight h-2.5 w-2.5 rounded-full transition-all ${
                   isActive(pathname, item.href)
-                    ? "bg-brand text-ink-inverse"
-                    : "surface-backlight"
+                    ? "bg-[#f56be7] shadow-[0_0_0_2px_rgba(245,107,231,0.2)]"
+                    : "bg-[#5c615c]"
                 }`}
-              >
-                {item.label}
-              </Link>
+              />
             ))}
           </nav>
-          <div className="flex items-center gap-2 text-xs">
+
+          <div className="flex items-center justify-self-end gap-2 text-xs">
             <button
               type="button"
               onClick={toggleTheme}
-              className="interactive-backlight rounded-full border border-subtle px-3 py-2"
+              className="interactive-backlight rounded-full border border-subtle px-3 py-2 text-ink-sub"
             >
-              {copy.themeLabel}: {theme === "dark" ? "Dark" : "Light"}
+              {theme === "dark" ? "라이트 모드" : "다크 모드"}
             </button>
             <button
               type="button"
               onClick={() => setLocale(locale === "ko" ? "ru" : "ko")}
-              className="interactive-backlight rounded-full border border-subtle px-3 py-2"
+              className="interactive-backlight rounded-full border border-subtle px-3 py-2 text-ink-sub"
             >
-              {locale.toUpperCase()}
+              {locale === "ko" ? "Русский" : "한국어"}
             </button>
-            <label className="rounded-full border border-subtle px-3 py-2">
+            <label className="rounded-full border border-subtle px-3 py-2 text-ink-sub">
               {copy.roleLabel}
               <select
                 className="ml-2 bg-transparent"
