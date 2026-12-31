@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Sofia - 개발 계획서 (PLAN.md)
 
-## Getting Started
+## 1. 프로젝트 개요
 
-First, run the development server:
+- **프로젝트명:** Sofia
+- **목적:** 한국어 / 러시아어 회화 교육 플랫폼
+- **핵심 MVP:**
+  1. **달력형 통합 대시보드:** 개인 및 반별 수업 스케줄 조회 및 관리
+  2. **실시간 클래스 공유:** 클래스원 간 실시간 화상(캠), 화면 공유, 채팅 지원
+  3. **동적 랜딩페이지:** 관리자가 코드 수정 없이 빠르게 섹션을 추가·수정·교체할 수 있는 광고/홍보 페이지
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. 디자인 컨벤션 (Design System)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **전역 규칙 (`app/globals.css` 기준):**
+  - **No Scrollbar:** 스크롤 기능은 유지하되 시각적 스크롤바 전면 제거
+  - **Theme:** 라이트 모드(`#E2E2E2` / `#2E4F21`) 및 다크 모드(`#121412` / `#5C8D47`) 완벽 지원
+  - **다국어 지원:** 한국어(KO) / 러시아어(RU) UI 전환
+- **브레이크포인트별 레이아웃:**
+  - **데스크톱 (`1280px` 이상):**
+    - 상단 고정 헤더 사용 (`No Floating Things`)
+    - 커서 모양 변경 금지 (`cursor: default`), 호버 시 백라이트(`.interactive-backlight`) 효과로 피드백 제공
+  - **모바일 / 태블릿 (`1279px` 이하):**
+    - 상단 헤더 제거 (`Zero Header Component`)
+    - 모든 내비게이션과 컨트롤을 플로팅 UI(`.mobile-floating-only`)로 처리
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 3. 권한 체계 (RBAC: 5단계)
 
-To learn more about Next.js, take a look at the following resources:
+| 권한 등급 | 코드명 | 주요 접근 및 실행 권한 |
+| :--- | :--- | :--- |
+| **방문자** | `GUEST` | 랜딩페이지 조회, 회원가입/로그인 |
+| **가입자** | `STUDENT` | 본인 수강 스케줄 대시보드 조회, 배정된 실시간 수업 참여 |
+| **강사** | `INSTRUCTOR` | 담당 클래스 스케줄 관리, 실시간 수업 개설 및 화면/캠 공유 제어 |
+| **원장** | `DIRECTOR` | 전체 강사·수강생 및 스케줄 총괄 관리, 랜딩페이지 섹션 편집 |
+| **개발자** | `DEV` | 시스템 전체 권한, 권한 부여 및 개발자 디버그 메뉴 접근 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 4. 페이지 및 라우트 구성
 
-## Deploy on Vercel
+1. **랜딩페이지 (`/`)**
+   - DB/JSON 기반 동적 섹션 렌더링 (히어로 배너, 커리큘럼 소개, 강사진, 수강 후기, CTA 등)
+   - 순서 변경 및 노출 여부 즉시 반영
+2. **메인 대시보드 (`/dashboard`)**
+   - 월간(Month) / 주간(Week) / 일간(Day) 전환 달력 UI
+   - 다중 일자(Multi-day) 연속 일정 바 렌더링 및 카테고리별 컬러 구분
+   - 일정 클릭 시 상세 모달 및 실시간 수업 입장 버튼 연결
+3. **실시간 수업 페이지 (`/classroom/[roomId]`)**
+   - WebRTC 기반 캠/마이크 송수신 및 화면 공유(Screen Share)
+   - 수업 참여자 목록 및 실시간 텍스트 채팅(한/러 자판 및 번역 보조 확장 고려)
+4. **관리 페이지 (`/admin`)**
+   - **섹션 관리:** 랜딩페이지 블록 생성, 텍스트/이미지 수정, 노출 순서 제어
+   - **수업 관리:** 클래스 개설, 강사 및 수강생 매칭
+   - **스케줄 관리:** 반복 일정 및 특강/평가 일정 등록·수정
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 5. 단계별 개발 로드맵 (Milestones)
+
+### Phase 1: 기반 구축 및 공통 UI (Foundation)
+
+- [ ] 프로젝트 세팅 및 확정된 `app/globals.css` 적용
+- [ ] 다크 모드 토글 및 한/러 다국어(i18n) 상태 관리 구축
+- [ ] 반응형 쉘 레이아웃 구현 (1280px 이상 데스크톱 헤더 / 이하 모바일 플로팅 UI)
+- [ ] 인증(Auth) 및 5단계 권한(`GUEST` ~ `DEV`) 미들웨어 가드 설정
+
+### Phase 2: 메인 달력 대시보드 (Core MVP 1)
+
+- [ ] 달력 컨트롤 바 (`<`, `now`, `>`, `month/week/day`) 구현
+- [ ] 7열 월간 그리드 및 멀티데이 일정 바(Event Bar) 레이아웃 엔진 구현
+- [ ] 권한별 일정 필터링(학생은 본인 수업, 강사는 담당 수업, 원장은 전체 조회)
+
+### Phase 3: 동적 랜딩페이지 & 관리 시스템 (Core MVP 3)
+
+- [ ] 섹션 데이터 스키마 설계 및 동적 렌더러 컴포넌트 구현
+- [ ] `/admin` 내 섹션 편집기(추가/수정/삭제/순서 변경) UI 구현
+- [ ] `/admin` 내 수업 및 스케줄 CRUD 기능 연결
+
+### Phase 4: 실시간 클래스 공유 (Core MVP 2)
+
+- [ ] 실시간 화상/음성/화면 공유 미디어 서버 또는 SDK 연동 (LiveKit / WebRTC 등)
+- [ ] 수업방 UI 레이아웃 (발표자 화면 강조 + 참여자 캠 그리드 + 실시간 채팅창)
+- [ ] 수업 시작/종료 상태와 달력 대시보드 연동
