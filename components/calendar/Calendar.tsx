@@ -29,9 +29,9 @@ const STATUS_OVERRIDE: Record<string, string> = {
   cancelled: "bg-red-400 text-white line-through",
 };
 
-// 월-일 순서 (Mon=0 … Sun=6)
-const KO_DAYS = ["월", "화", "수", "목", "금", "토", "일"];
-const RU_DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+// Sun-first 순서 (Sun=0 … Sat=6)
+const KO_DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+const RU_DAYS = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 
 type ViewMode = "month" | "week" | "day";
 
@@ -47,8 +47,8 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
       ? `${month}월`
       : new Date(year, month - 1).toLocaleString("ru-RU", { month: "long" });
 
-  // Mon-first firstDow (0=Mon … 6=Sun)
-  const firstDow = useMemo(() => (new Date(year, month - 1, 1).getDay() + 6) % 7, [year, month]);
+  // Sun-first firstDow (0=Sun … 6=Sat)
+  const firstDow = useMemo(() => new Date(year, month - 1, 1).getDay(), [year, month]);
   const lastDate  = useMemo(() => new Date(year, month, 0).getDate(), [year, month]);
 
   // 6×7 그리드 (null = 빈 칸)
@@ -144,15 +144,28 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
   }, [eventBars, weeks.length]);
 
   const viewLabels = locale === "ko"
-    ? { month: "month", week: "week", day: "day" }
-    : { month: "месяц", week: "неделя", day: "день" };
+    ? { month: "월", week: "주", day: "일" }
+    : { month: "мес", week: "нед", day: "день" };
+
+  const nowLabel = locale === "ko" ? "오늘" : "сейчас";
 
   return (
     <div className="w-full flex flex-col gap-3">
-      {/* ── 상단 네비게이션 ── */}
+      {/* ── 모바일 네비게이션: < 월 > 한 줄 ── */}
+      <div className="md:hidden flex items-center justify-between px-1">
+        <button type="button" onClick={prevMonth} aria-label="이전 달"
+          className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
+          ‹
+        </button>
+        <h2 className="text-2xl font-black text-foreground tracking-tight">{monthLabel}</h2>
+        <button type="button" onClick={nextMonth} aria-label="다음 달"
+          className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
+          ›
+        </button>
+      </div>
 
-      {/* 데스크톱: 가로 한 줄 */}
-      <div className="hidden lg:flex items-center justify-between px-1">
+      {/* ── 태블릿·데스크톱 네비게이션 ── */}
+      <div className="hidden md:flex items-center justify-between px-1">
         <div className="flex items-center gap-1">
           <button type="button" onClick={prevMonth} aria-label="이전 달"
             className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none">
@@ -160,7 +173,7 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
           </button>
           <button type="button" onClick={goNow}
             className="h-9 px-3 rounded-full bg-primary text-primary-foreground text-xs font-bold tracking-wide">
-            NOW
+            {nowLabel}
           </button>
           <button type="button" onClick={nextMonth} aria-label="다음 달"
             className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg leading-none">
@@ -178,47 +191,15 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
         </div>
       </div>
 
-      {/* 모바일: 세로 3행 */}
-      <div className="lg:hidden flex flex-col items-center gap-2 px-1">
-        {/* 1행: 월 타이틀 */}
-        <h2 className="text-3xl font-black text-foreground tracking-tight">{monthLabel}</h2>
-
-        {/* 2행: 이전/NOW/다음 */}
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={prevMonth} aria-label="이전 달"
-            className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
-            ‹
-          </button>
-          <button type="button" onClick={goNow}
-            className="h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold tracking-wide">
-            NOW
-          </button>
-          <button type="button" onClick={nextMonth} aria-label="다음 달"
-            className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xl leading-none">
-            ›
-          </button>
-        </div>
-
-        {/* 3행: view 토글 */}
-        <div className="flex items-center rounded-full border border-foreground/15 overflow-hidden text-xs font-semibold">
-          {(["month", "week", "day"] as ViewMode[]).map((v) => (
-            <button key={v} type="button" onClick={() => setViewMode(v)}
-              className={`px-4 py-2 transition-colors ${viewMode === v ? "bg-primary text-primary-foreground" : "text-foreground/50"}`}>
-              {viewLabels[v]}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* ── 캘린더 카드 ── */}
       <div className="rounded-2xl border border-foreground/8 bg-surface overflow-hidden">
         {/* 요일 헤더 */}
-        <div className="grid grid-cols-7 border-b border-foreground/8">
+        <div className="grid grid-cols-7 border-b border-foreground/8 bg-foreground/3">
           {days.map((d, i) => (
             <div
               key={d}
               className={`py-2.5 text-center text-xs font-semibold tracking-wide border-r last:border-r-0 border-foreground/8 ${
-                i === 5 ? "text-primary/70" : i === 6 ? "text-red-400/80" : "text-foreground/50"
+                i === 0 ? "text-red-400/80" : i === 6 ? "text-primary/70" : "text-foreground/50"
               }`}
             >
               {d}
@@ -248,10 +229,10 @@ export default function Calendar({ year, month, schedules, onMonthChange }: Cale
                       className={`block text-sm leading-none w-6 ml-auto rounded-full text-center py-0.5 ${
                         isToday(day)
                           ? "bg-primary text-primary-foreground font-bold"
-                          : colIdx === 5
-                          ? "text-primary/80"
-                          : colIdx === 6
+                          : colIdx === 0
                           ? "text-red-400/80"
+                          : colIdx === 6
+                          ? "text-primary/80"
                           : "text-foreground/70"
                       }`}
                     >

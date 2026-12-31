@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { useLocale } from "@/components/language/LanguageToggle";
 import { useSchedules } from "@/features/schedules/useSchedules";
 import Calendar from "@/components/calendar/Calendar";
+import CalendarFAB from "@/components/calendar/CalendarFAB";
 import Header from "@/components/header/Header";
 
 const ROLE_LABEL: Record<string, { ko: string; ru: string }> = {
@@ -27,6 +28,9 @@ export default function DashboardPage() {
   );
 
   const { schedules, isLoading, error, refetch } = useSchedules(year, month);
+
+  const handlePrevMonth = () => month === 1 ? (setYear(year - 1), setMonth(12)) : setMonth(month - 1);
+  const handleNextMonth = () => month === 12 ? (setYear(year + 1), setMonth(1)) : setMonth(month + 1);
 
   const labels = {
     welcome:   locale === "ko" ? "안녕하세요" : "Добро пожаловать",
@@ -125,6 +129,9 @@ export default function DashboardPage() {
         )}
 
       </main>
+
+      {/* 모바일 FAB */}
+      <CalendarFAB onPrevMonth={handlePrevMonth} onNextMonth={handleNextMonth} />
     </>
   );
 }

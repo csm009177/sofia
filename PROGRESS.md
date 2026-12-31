@@ -1,6 +1,6 @@
 # 📋 Sofia — 작업 현황판
 
-> 마지막 업데이트: 2026-12-28
+> 마지막 업데이트: 2027-01-01
 > 빌드 상태: ✅ Next.js 16.5.0 (Turbopack) — TypeScript 에러 0, 15개 라우트 정상 생성
 
 ---
@@ -86,6 +86,30 @@
 - [x] **데스크톱** Header 네비 (`components/header/Header.tsx`)
 - [x] **모바일** 플로팅 하단 네비바 (`components/header/FloatingNav.tsx`)
 
+### 🎨 캘린더 UI 전면 개편 (스프린트 3-B)
+
+> 참고: Figma 목업 기준 (데스크톱 1920 / 태블릿 844 / 모바일 390 px, 라이트·다크 각각)
+
+- [x] **[CAL-1]** 요일 순서 Sun-first 변경 (`Calendar.tsx`)
+  - `KO_DAYS` / `RU_DAYS` → `["일","월","화","수","목","금","토"]`
+  - `firstDow` 계산: JS `getDay()` 직접 사용 (일=0)
+  - 색상 인덱스: col 0(일) → 빨강, col 6(토) → 파랑
+- [x] **[CAL-2]** 뷰 토글 레이블 한국어/러시아어화 (`Calendar.tsx`)
+  - ko: `월 / 주 / 일`, ru: `мес / нед / день`
+- [x] **[CAL-3]** 모바일(< md) 네비 단순화 (`Calendar.tsx`)
+  - `< 월 >` 가로 한 줄로 교체
+  - "now" 버튼 · view 토글 모바일에서 완전 제거
+- [x] **[CAL-4]** 태블릿·데스크톱 네비 통합 재설계 (`Calendar.tsx`)
+  - md 이상: `< 오늘 >` 왼쪽, 월 타이틀 중앙, `월/주/일` 오른쪽
+  - `hidden lg:flex` → `hidden md:flex` 확장
+- [x] **[CAL-5]** 모바일 FAB 컴포넌트 신규 제작 (`components/calendar/CalendarFAB.tsx`)
+  - 클릭 시 세로 pill 메뉴 펼침
+  - 항목: 다크모드 토글 · 언어(KO/RU) 토글 · 이전/다음 달 nav
+  - `app/(main)/dashboard/page.tsx`에서 주입, `md:hidden` 적용
+- [x] **[CAL-6]** 캘린더 그리드 디자인 개선 (`Calendar.tsx`)
+  - 요일 헤더 배경색 추가 (tinted surface)
+  - 이벤트 바 radius · 색상 인덱스 수정
+
 ---
 
 ## 🎥 4단계: 실시간 클래스룸
@@ -170,7 +194,7 @@
 
 ---
 
-## 🧪 테스트 현황 (2026-12-28)
+## 🦩 테스트 현황 (2027-01-01)
 
 ### 빌드 & 타입 체크
 
