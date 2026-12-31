@@ -390,33 +390,33 @@ export function CalendarDashboard() {
   };
 
   return (
-    <section className="mx-auto max-w-[1500px] space-y-4 pb-14">
-      <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-subtle bg-surface px-8 py-4 shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+    <section className="mx-auto max-w-[1480px] space-y-3 pb-14">
+      <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-subtle bg-surface px-8 py-3.5 shadow-[0_10px_26px_rgba(0,0,0,0.22)]">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => moveCursor(-1)}
-            className="interactive-backlight h-10 w-10 rounded-full bg-brand text-base text-ink-inverse"
+            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-sm text-ink-inverse"
           >
             {"<"}
           </button>
           <button
             type="button"
             onClick={() => setCursor(startOfDay(new Date()))}
-            className="interactive-backlight rounded-full bg-brand px-3 py-2 text-[11px] text-ink-inverse"
+            className="interactive-backlight rounded-full bg-brand px-3 py-1.5 text-[10px] text-ink-inverse"
           >
             {copy.now}
           </button>
           <button
             type="button"
             onClick={() => moveCursor(1)}
-            className="interactive-backlight h-10 w-10 rounded-full bg-brand text-base text-ink-inverse"
+            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-sm text-ink-inverse"
           >
             {">"}
           </button>
         </div>
 
-        <div className="text-center text-5xl font-semibold leading-none text-[#d0d0d0]">
+        <div className="text-center text-[52px] font-semibold leading-none text-[#d0d0d0]">
           {cursor.getMonth() + 1}{locale === "ko" ? "월" : ""}
         </div>
 
@@ -426,7 +426,7 @@ export function CalendarDashboard() {
               key={mode}
               type="button"
               onClick={() => setView(mode)}
-              className={`interactive-backlight rounded-full px-3 py-2 text-[11px] ${
+              className={`interactive-backlight rounded-full px-3 py-1.5 text-[10px] ${
                 view === mode
                   ? "bg-brand text-ink-inverse"
                   : "bg-brand/70 text-ink-inverse"
@@ -438,10 +438,10 @@ export function CalendarDashboard() {
         </div>
       </header>
 
-      <div className="rounded-2xl border border-subtle bg-surface p-4 shadow-[0_18px_34px_rgba(0,0,0,0.22)]">
-        <div className="mb-3 px-2 text-right text-xs text-ink-muted">{monthLabel}</div>
+      <div className="rounded-2xl border border-subtle bg-surface p-3.5 shadow-[0_18px_34px_rgba(0,0,0,0.22)]">
+        <div className="mb-2 px-2 text-right text-[11px] text-ink-muted">{monthLabel}</div>
 
-        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs">
+        <div className="mb-1.5 grid grid-cols-7 gap-1 text-center text-[11px]">
           {WEEKDAY_LABELS[locale].map((label, index) => (
             <div
               key={label}
@@ -463,7 +463,7 @@ export function CalendarDashboard() {
             {monthWeeks.map((week, index) => {
               const weekStart = week[0];
               const { placed, rows } = placeWeekSegments(roleEvents, weekStart);
-              const trackHeight = rows * 24 + 10;
+              const trackHeight = rows * 20 + 8;
 
               return (
                 <div
@@ -471,13 +471,13 @@ export function CalendarDashboard() {
                   className={`${index > 0 ? "border-t border-subtle" : ""} relative`}
                 >
                   <div className="bg-[#1f221f]" style={{ height: trackHeight }}>
-                    <div className="grid h-full grid-cols-7 auto-rows-[22px] gap-1 px-1 py-1.5">
+                    <div className="grid h-full grid-cols-7 auto-rows-[18px] gap-1 px-1 py-1">
                       {placed.map((segment) => (
                         <button
                           key={`${segment.event.id}-${segment.startCol}-${segment.endCol}`}
                           type="button"
                           onClick={() => setSelectedEvent(segment.event)}
-                          className={`${CATEGORY_CLASS[segment.event.category]} rounded-md px-2 text-left text-[9px] leading-[22px] tracking-tight`}
+                          className={`${CATEGORY_CLASS[segment.event.category]} rounded-[5px] px-2 text-left text-[8px] leading-[18px] tracking-tight`}
                           style={{
                             gridColumn: `${segment.startCol + 1} / span ${segment.span}`,
                             gridRow: segment.row + 1,
@@ -497,10 +497,10 @@ export function CalendarDashboard() {
                       return (
                         <div
                           key={date.toISOString()}
-                          className="min-h-24 border-r border-t border-subtle p-2 text-[11px] last:border-r-0"
+                          className="min-h-[82px] border-r border-t border-subtle p-1.5 text-[10px] last:border-r-0"
                         >
                           <span
-                            className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${
+                            className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 ${
                               today
                                 ? "bg-brand text-ink-inverse"
                                 : inMonth
@@ -521,7 +521,7 @@ export function CalendarDashboard() {
         ) : null}
 
         {view === "week" ? (
-          <div className="grid gap-2 md:grid-cols-7">
+          <div className="grid gap-1.5 md:grid-cols-7">
             {weekDays.map((date) => {
               const events = roleEvents.filter((event) =>
                 overlaps(event.start, event.end, startOfDay(date), endOfDay(date)),
@@ -529,7 +529,7 @@ export function CalendarDashboard() {
 
               return (
                 <section key={date.toISOString()} className="rounded-xl border border-subtle bg-surface-sub/50 p-2">
-                  <div className="mb-2 text-xs text-ink-sub">
+                  <div className="mb-1.5 text-[11px] text-ink-sub">
                     {new Intl.DateTimeFormat(locale, {
                       month: "short",
                       day: "numeric",
@@ -546,7 +546,7 @@ export function CalendarDashboard() {
                           key={event.id}
                           type="button"
                           onClick={() => setSelectedEvent(event)}
-                          className={`${CATEGORY_CLASS[event.category]} w-full rounded-md px-2 py-1 text-left text-xs`}
+                          className={`${CATEGORY_CLASS[event.category]} w-full rounded-md px-2 py-1 text-left text-[11px]`}
                         >
                           {event.title}
                         </button>

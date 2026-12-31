@@ -65,12 +65,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen text-ink">
       <header className="desktop-header-only fixed inset-x-0 top-0 z-30 border-b border-subtle bg-page/95 backdrop-blur-md">
-        <div className="mx-auto grid h-16 w-full max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-6">
+        <div className="mx-auto grid h-[62px] w-full max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-6">
           <div className="text-[38px] leading-none tracking-tight text-[#d0d0d0]" style={{ fontFamily: '"Times New Roman", serif' }}>
             SOFIA
           </div>
 
-          <nav className="flex items-center gap-3 justify-self-center border-x border-subtle px-10">
+          <nav className="flex items-center gap-3 justify-self-center border-x border-subtle px-9">
             {nav.map((item) => (
               <Link
                 key={item.href}
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <div className="flex items-center justify-self-end gap-2 text-xs">
+          <div className="flex items-center justify-self-end gap-1.5 text-xs">
             <button
               type="button"
               onClick={toggleTheme}
@@ -118,8 +118,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 ))}
               </select>
             </label>
-            <div className="ml-1 flex items-center gap-2 rounded-full border border-subtle px-2 py-1 text-[11px] text-ink-sub">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand text-ink-inverse">
+            <div className="ml-1 flex items-center gap-2 rounded-full border border-subtle px-2 py-1 text-[10px] text-ink-sub">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand text-ink-inverse">
                 김
               </span>
               <span>
