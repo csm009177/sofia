@@ -60,6 +60,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/admin", label: copy.navAdmin },
   ];
 
+  const isDashboard = pathname.startsWith("/dashboard");
+
   return (
     <div className="min-h-screen text-ink">
       <header className="desktop-header-only fixed inset-x-0 top-0 z-30 border-b border-subtle bg-page/95 backdrop-blur-md">
@@ -68,18 +70,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             SOFIA
           </div>
 
-          <nav className="flex items-center gap-3 justify-self-center">
+          <nav className="flex items-center gap-3 justify-self-center border-x border-subtle px-10">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-label={item.label}
-                className={`interactive-backlight h-2.5 w-2.5 rounded-full transition-all ${
+                className={`interactive-backlight relative h-2.5 w-2.5 rounded-full transition-all ${
                   isActive(pathname, item.href)
                     ? "bg-[#f56be7] shadow-[0_0_0_2px_rgba(245,107,231,0.2)]"
                     : "bg-[#5c615c]"
                 }`}
-              />
+              >
+                {isActive(pathname, item.href) ? (
+                  <span className="absolute -bottom-2 left-1/2 h-0.5 w-2 -translate-x-1/2 rounded-full bg-[#f56be7]" />
+                ) : null}
+              </Link>
             ))}
           </nav>
 
@@ -112,11 +118,20 @@ export function AppShell({ children }: { children: ReactNode }) {
                 ))}
               </select>
             </label>
+            <div className="ml-1 flex items-center gap-2 rounded-full border border-subtle px-2 py-1 text-[11px] text-ink-sub">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand text-ink-inverse">
+                김
+              </span>
+              <span>
+                <span className="block leading-none">김민수</span>
+                <span className="block mt-0.5 text-[10px] leading-none">학생</span>
+              </span>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto min-h-screen w-full max-w-7xl px-4 pb-28 pt-6 xl:px-6 xl:pt-24">
+      <main className={`mx-auto min-h-screen w-full px-4 pb-28 pt-6 xl:px-6 xl:pt-24 ${isDashboard ? "max-w-[1640px]" : "max-w-7xl"}`}>
         {denied ? (
           <div className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
             {copy.deniedMessage}

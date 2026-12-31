@@ -44,13 +44,10 @@ const WEEKDAY_LABELS: Record<"ko" | "ru", string[]> = {
 
 const COPY = {
   ko: {
-    title: "통합 캘린더",
-    subtitle: "권한별 일정이 month/week/day 뷰로 필터링됩니다.",
     now: "now",
     month: "month",
     week: "week",
     day: "day",
-    roleHint: "현재 권한 기준으로 노출됩니다.",
     noEvents: "일정이 없습니다.",
     details: "일정 상세",
     join: "실시간 수업 입장",
@@ -64,13 +61,10 @@ const COPY = {
     exam: "평가",
   },
   ru: {
-    title: "Календарь занятий",
-    subtitle: "События фильтруются по роли в режимах month/week/day.",
     now: "now",
     month: "month",
     week: "week",
     day: "day",
-    roleHint: "Список зависит от текущей роли.",
     noEvents: "Нет событий.",
     details: "Детали занятия",
     join: "Войти в онлайн-класс",
@@ -396,27 +390,27 @@ export function CalendarDashboard() {
   };
 
   return (
-    <section className="space-y-4 pb-14">
-      <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-subtle bg-surface px-6 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.2)]">
+    <section className="mx-auto max-w-[1500px] space-y-4 pb-14">
+      <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-subtle bg-surface px-8 py-4 shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => moveCursor(-1)}
-            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-base text-ink-inverse"
+            className="interactive-backlight h-10 w-10 rounded-full bg-brand text-base text-ink-inverse"
           >
             {"<"}
           </button>
           <button
             type="button"
             onClick={() => setCursor(startOfDay(new Date()))}
-            className="interactive-backlight rounded-full bg-brand px-3 py-2 text-xs text-ink-inverse"
+            className="interactive-backlight rounded-full bg-brand px-3 py-2 text-[11px] text-ink-inverse"
           >
             {copy.now}
           </button>
           <button
             type="button"
             onClick={() => moveCursor(1)}
-            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-base text-ink-inverse"
+            className="interactive-backlight h-10 w-10 rounded-full bg-brand text-base text-ink-inverse"
           >
             {">"}
           </button>
@@ -432,7 +426,7 @@ export function CalendarDashboard() {
               key={mode}
               type="button"
               onClick={() => setView(mode)}
-              className={`interactive-backlight rounded-full px-3 py-2 text-xs ${
+              className={`interactive-backlight rounded-full px-3 py-2 text-[11px] ${
                 view === mode
                   ? "bg-brand text-ink-inverse"
                   : "bg-brand/70 text-ink-inverse"
@@ -444,12 +438,21 @@ export function CalendarDashboard() {
         </div>
       </header>
 
-      <div className="rounded-2xl border border-subtle bg-surface p-4 shadow-[0_16px_30px_rgba(0,0,0,0.2)]">
+      <div className="rounded-2xl border border-subtle bg-surface p-4 shadow-[0_18px_34px_rgba(0,0,0,0.22)]">
         <div className="mb-3 px-2 text-right text-xs text-ink-muted">{monthLabel}</div>
 
-        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs text-ink-muted">
-          {WEEKDAY_LABELS[locale].map((label) => (
-            <div key={label} className="rounded-md bg-[#222c21] px-2 py-1">
+        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs">
+          {WEEKDAY_LABELS[locale].map((label, index) => (
+            <div
+              key={label}
+              className={`rounded-md bg-[#222c21] px-2 py-1 ${
+                index === 0
+                  ? "text-[#d97373]"
+                  : index === 6
+                    ? "text-[#5b84ff]"
+                    : "text-[#b8b8b8]"
+              }`}
+            >
               {label}
             </div>
           ))}
@@ -460,7 +463,7 @@ export function CalendarDashboard() {
             {monthWeeks.map((week, index) => {
               const weekStart = week[0];
               const { placed, rows } = placeWeekSegments(roleEvents, weekStart);
-              const trackHeight = rows * 24 + 8;
+              const trackHeight = rows * 24 + 10;
 
               return (
                 <div
@@ -468,13 +471,13 @@ export function CalendarDashboard() {
                   className={`${index > 0 ? "border-t border-subtle" : ""} relative`}
                 >
                   <div className="bg-[#1f221f]" style={{ height: trackHeight }}>
-                    <div className="grid h-full grid-cols-7 auto-rows-[22px] gap-1 px-1 py-1">
+                    <div className="grid h-full grid-cols-7 auto-rows-[22px] gap-1 px-1 py-1.5">
                       {placed.map((segment) => (
                         <button
                           key={`${segment.event.id}-${segment.startCol}-${segment.endCol}`}
                           type="button"
                           onClick={() => setSelectedEvent(segment.event)}
-                          className={`${CATEGORY_CLASS[segment.event.category]} rounded-md px-2 text-left text-[10px] leading-[22px]`}
+                          className={`${CATEGORY_CLASS[segment.event.category]} rounded-md px-2 text-left text-[9px] leading-[22px] tracking-tight`}
                           style={{
                             gridColumn: `${segment.startCol + 1} / span ${segment.span}`,
                             gridRow: segment.row + 1,
@@ -494,7 +497,7 @@ export function CalendarDashboard() {
                       return (
                         <div
                           key={date.toISOString()}
-                          className="min-h-24 border-r border-t border-subtle p-2 text-xs last:border-r-0"
+                          className="min-h-24 border-r border-t border-subtle p-2 text-[11px] last:border-r-0"
                         >
                           <span
                             className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${
@@ -502,7 +505,7 @@ export function CalendarDashboard() {
                                 ? "bg-brand text-ink-inverse"
                                 : inMonth
                                   ? "text-[#d0d0d0]"
-                                  : "text-ink-muted"
+                                  : "text-[#374037]"
                             }`}
                           >
                             {pad2(date.getDate())}
