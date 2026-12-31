@@ -390,33 +390,34 @@ export function CalendarDashboard() {
   };
 
   return (
-    <section className="mx-auto max-w-[1480px] space-y-3 pb-14">
-      <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-subtle bg-surface px-8 py-3.5 shadow-[0_10px_26px_rgba(0,0,0,0.22)]">
+    <section className="pb-14">
+      {/* Control bar: matches reference — left buttons, centered month title, right view toggles */}
+      <header className="mb-4 grid grid-cols-[auto_1fr_auto] items-center rounded-2xl bg-surface px-6 py-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => moveCursor(-1)}
-            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-sm text-ink-inverse"
+            className="interactive-backlight flex h-8 w-8 items-center justify-center rounded-full bg-[#568243] text-sm text-white"
           >
             {"<"}
           </button>
           <button
             type="button"
             onClick={() => setCursor(startOfDay(new Date()))}
-            className="interactive-backlight rounded-full bg-brand px-3 py-1.5 text-[10px] text-ink-inverse"
+            className="interactive-backlight flex h-8 items-center rounded-full bg-[#568243] px-3 text-xs text-white"
           >
             {copy.now}
           </button>
           <button
             type="button"
             onClick={() => moveCursor(1)}
-            className="interactive-backlight h-9 w-9 rounded-full bg-brand text-sm text-ink-inverse"
+            className="interactive-backlight flex h-8 w-8 items-center justify-center rounded-full bg-[#568243] text-sm text-white"
           >
             {">"}
           </button>
         </div>
 
-        <div className="text-center text-[52px] font-semibold leading-none text-[#d0d0d0]">
+        <div className="text-center text-[42px] font-bold leading-none text-[#e0e0e0]">
           {cursor.getMonth() + 1}{locale === "ko" ? "월" : ""}
         </div>
 
@@ -426,10 +427,10 @@ export function CalendarDashboard() {
               key={mode}
               type="button"
               onClick={() => setView(mode)}
-              className={`interactive-backlight rounded-full px-3 py-1.5 text-[10px] ${
+              className={`interactive-backlight flex h-8 items-center rounded-full px-3 text-xs ${
                 view === mode
-                  ? "bg-brand text-ink-inverse"
-                  : "bg-brand/70 text-ink-inverse"
+                  ? "bg-[#568243] text-white"
+                  : "bg-[#568243]/60 text-white/80"
               }`}
             >
               {copy[mode]}
@@ -438,60 +439,68 @@ export function CalendarDashboard() {
         </div>
       </header>
 
-      <div className="rounded-2xl border border-subtle bg-surface p-3.5 shadow-[0_18px_34px_rgba(0,0,0,0.22)]">
-        <div className="mb-2 px-2 text-right text-[11px] text-ink-muted">{monthLabel}</div>
+      {/* Calendar board container */}
+      <div className="relative">
+        {/* Year/month label at top-right of board area */}
+        <div className="absolute -top-5 right-2 text-[10px] text-[#6a6a6a]">
+          {monthLabel}
+        </div>
 
-        <div className="mb-1.5 rounded-md bg-[#222c21] px-2 py-1">
-          <div className="grid grid-cols-7 text-center text-[11px]">
-            {WEEKDAY_LABELS[locale].map((label, index) => (
-              <div
-                key={label}
-                className={`${
-                  index === 0
-                    ? "text-[#d97373]"
-                    : index === 6
-                      ? "text-[#5b84ff]"
-                      : "text-[#b8b8b8]"
-                }`}
-              >
-                {label}
-              </div>
-            ))}
-          </div>
+        {/* Weekday header strip — single continuous bar matching reference */}
+        <div className="mb-0 grid grid-cols-7 rounded-t-lg bg-[#222c21] py-1.5 text-center text-xs">
+          {WEEKDAY_LABELS[locale].map((label, index) => (
+            <div
+              key={label}
+              className={`${
+                index === 0
+                  ? "text-[#c47070]"
+                  : index === 6
+                    ? "text-[#5b7ab8]"
+                    : "text-[#a0a0a0]"
+              }`}
+            >
+              {label}
+            </div>
+          ))}
         </div>
 
         {view === "month" ? (
-          <div className="overflow-hidden rounded-xl border border-subtle bg-[#1f221f]">
+          <div className="overflow-hidden rounded-b-lg bg-surface">
             {monthWeeks.map((week, index) => {
               const weekStart = week[0];
               const { placed, rows } = placeWeekSegments(roleEvents, weekStart);
-              const trackHeight = rows * 20 + 8;
+              const eventTrackHeight = rows * 22 + 6;
+              const dayCellHeight = 72;
 
               return (
                 <div
                   key={`${weekStart.toISOString()}-${index}`}
-                  className={`${index > 0 ? "border-t border-subtle" : ""} relative`}
+                  className={`${index > 0 ? "border-t border-[#2a2e2a]" : ""}`}
                 >
-                  <div className="bg-[#1f221f]" style={{ height: trackHeight }}>
-                    <div className="grid h-full grid-cols-7 auto-rows-[18px] gap-1 px-1 py-1">
-                      {placed.map((segment) => (
-                        <button
-                          key={`${segment.event.id}-${segment.startCol}-${segment.endCol}`}
-                          type="button"
-                          onClick={() => setSelectedEvent(segment.event)}
-                          title={segment.event.title}
-                          className={`calendar-event-pill ${CATEGORY_CLASS[segment.event.category]} rounded-[5px] px-2 text-left text-[8px] leading-[18px] tracking-tight`}
-                          style={{
-                            gridColumn: `${segment.startCol + 1} / span ${segment.span}`,
-                            gridRow: segment.row + 1,
-                          }}
-                        >
-                          {segment.event.title}
-                        </button>
-                      ))}
+                  {/* Event bars track */}
+                  {eventTrackHeight > 6 ? (
+                    <div style={{ height: eventTrackHeight }}>
+                      <div className="grid h-full grid-cols-7 auto-rows-[20px] gap-x-1 gap-y-1 px-1 pt-1">
+                        {placed.map((segment) => (
+                          <button
+                            key={`${segment.event.id}-${segment.startCol}-${segment.endCol}`}
+                            type="button"
+                            onClick={() => setSelectedEvent(segment.event)}
+                            title={segment.event.title}
+                            className={`calendar-event-pill ${CATEGORY_CLASS[segment.event.category]} rounded px-2 text-left text-[11px] leading-[20px]`}
+                            style={{
+                              gridColumn: `${segment.startCol + 1} / span ${segment.span}`,
+                              gridRow: segment.row + 1,
+                            }}
+                          >
+                            {segment.event.title}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  ) : null}
 
+                  {/* Day number cells — right-aligned per reference */}
                   <div className="grid grid-cols-7">
                     {week.map((date) => {
                       const inMonth = date.getMonth() === cursor.getMonth();
@@ -500,15 +509,16 @@ export function CalendarDashboard() {
                       return (
                         <div
                           key={date.toISOString()}
-                          className="calendar-day-cell border-r border-t border-subtle p-1.5 text-[10px] last:border-r-0"
+                          className="flex items-start justify-end border-r border-[#2a2e2a] px-2 pt-1 last:border-r-0"
+                          style={{ minHeight: dayCellHeight }}
                         >
                           <span
-                            className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 ${
+                            className={`inline-flex h-[19px] w-[19px] items-center justify-center rounded-full text-[11px] ${
                               today
-                                ? "bg-brand text-ink-inverse"
+                                ? "bg-[#568243] text-white"
                                 : inMonth
                                   ? "text-[#d0d0d0]"
-                                  : "text-[#374037]"
+                                  : "text-[#3a3f3a]"
                             }`}
                           >
                             {pad2(date.getDate())}

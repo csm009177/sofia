@@ -108,26 +108,10 @@ body {
   box-sizing: border-box;
 }
 
-.calendar-day-cell {
-  min-height: 82px;
-}
-
 .calendar-event-pill {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-@media (min-width: 1920px) {
-  .calendar-day-cell {
-    min-height: 90px;
-  }
-}
-
-@media (max-width: 1500px) {
-  .calendar-day-cell {
-    min-height: 76px;
-  }
 }
 
 select,

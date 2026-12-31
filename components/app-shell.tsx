@@ -10,8 +10,6 @@ type Copy = {
   navDashboard: string;
   navAdmin: string;
   navClass: string;
-  roleLabel: string;
-  themeLabel: string;
   deniedMessage: string;
 };
 
@@ -21,8 +19,6 @@ const COPY_BY_LOCALE: Record<"ko" | "ru", Copy> = {
     navDashboard: "대시보드",
     navAdmin: "관리",
     navClass: "수업방",
-    roleLabel: "권한",
-    themeLabel: "테마",
     deniedMessage: "접근 권한이 없어 홈으로 이동되었습니다.",
   },
   ru: {
@@ -30,8 +26,6 @@ const COPY_BY_LOCALE: Record<"ko" | "ru", Copy> = {
     navDashboard: "Панель",
     navAdmin: "Админ",
     navClass: "Класс",
-    roleLabel: "Роль",
-    themeLabel: "Тема",
     deniedMessage: "У вас нет доступа. Перенаправлено на главную.",
   },
 };
@@ -46,7 +40,7 @@ function isActive(pathname: string, href: string): boolean {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { locale, role, setRole, theme, toggleTheme, setLocale } = useAppUi();
+  const { locale, toggleTheme, setLocale } = useAppUi();
   const copy = COPY_BY_LOCALE[locale];
 
   const search = typeof window !== "undefined" ? window.location.search : "";
@@ -59,72 +53,44 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/admin", label: copy.navAdmin },
   ];
 
-  const isDashboard = pathname.startsWith("/dashboard");
-
   return (
-    <div className="min-h-screen text-ink">
-      <header className="desktop-header-only fixed inset-x-0 top-0 z-30 border-b border-subtle bg-page/95 backdrop-blur-md">
-        <div className="mx-auto grid h-[62px] w-full max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-6">
-          <div className="text-[38px] leading-none tracking-tight text-[#d0d0d0]" style={{ fontFamily: '"Times New Roman", serif' }}>
+    <div className="min-h-screen bg-page text-ink">
+      {/* Desktop header: logo left, globe right — matches reference exactly */}
+      <header className="desktop-header-only fixed inset-x-0 top-0 z-30 bg-page">
+        <div className="mx-auto flex h-[76px] w-full max-w-[1280px] items-center justify-between px-7">
+          <Link
+            href="/"
+            className="text-[32px] leading-none tracking-wide text-[#c8c8c8]"
+            style={{ fontFamily: '"Times New Roman", Georgia, serif' }}
+          >
             SOFIA
-          </div>
+          </Link>
 
-          <div className="flex items-center justify-self-center border-x border-subtle px-24">
-            <span className="relative inline-flex h-3 w-3 items-center justify-center rounded-full border border-[#f56be7] bg-[#f56be7]/20">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f56be7]" />
-              <span className="absolute -bottom-2 h-0.5 w-3 rounded-full bg-[#f56be7]" />
-            </span>
-          </div>
-
-          <div className="flex items-center justify-self-end gap-1.5 text-xs">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={toggleTheme}
-              className="interactive-backlight rounded-full border border-subtle px-3 py-2 text-ink-sub"
+              aria-label="Toggle theme"
+              className="interactive-backlight flex h-9 w-9 items-center justify-center rounded-full text-[#c8c8c8]"
             >
-              {theme === "dark" ? "라이트 모드" : "다크 모드"}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
             </button>
             <button
               type="button"
               onClick={() => setLocale(locale === "ko" ? "ru" : "ko")}
-              className="interactive-backlight rounded-full border border-subtle px-3 py-2 text-ink-sub"
+              aria-label="Switch language"
+              className="interactive-backlight rounded-full px-2 py-1 text-xs text-[#c8c8c8]"
             >
-              {locale === "ko" ? "Русский" : "한국어"}
+              {locale === "ko" ? "RU" : "KO"}
             </button>
-            {!isDashboard ? (
-              <label className="rounded-full border border-subtle px-3 py-2 text-ink-sub">
-                {copy.roleLabel}
-                <select
-                  className="ml-2 bg-transparent"
-                  value={role}
-                  onChange={(event) => setRole(event.target.value as typeof role)}
-                >
-                  <option value="GUEST">GUEST</option>
-                  <option value="STUDENT">STUDENT</option>
-                  <option value="INSTRUCTOR">INSTRUCTOR</option>
-                  <option value="DIRECTOR">DIRECTOR</option>
-                  <option value="DEV">DEV</option>
-                </select>
-              </label>
-            ) : null}
-            <div className="ml-1 flex items-center gap-2 rounded-full border border-subtle px-2 py-1 text-[10px] text-ink-sub">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand text-ink-inverse">
-                김
-              </span>
-              <span>
-                <span className="block leading-none">김민수</span>
-                <span className="block mt-0.5 text-[10px] leading-none">학생</span>
-              </span>
-            </div>
           </div>
         </div>
       </header>
 
-      <main
-        className={`mx-auto min-h-screen w-full px-4 pb-28 pt-6 xl:px-6 ${
-          isDashboard ? "max-w-[1640px] xl:pt-[82px]" : "max-w-7xl xl:pt-24"
-        }`}
-      >
+      <main className="mx-auto min-h-screen w-full max-w-[1280px] px-4 pb-28 pt-[76px] xl:px-0">
         {denied ? (
           <div className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
             {copy.deniedMessage}
@@ -133,6 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
+      {/* Mobile floating nav */}
       <div className="mobile-floating-only fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
         <div className="floating-hold flex w-full max-w-lg items-center justify-between gap-2 rounded-full border border-subtle bg-surface/95 p-2 shadow-xl backdrop-blur-md">
           {nav.map((item) => (
